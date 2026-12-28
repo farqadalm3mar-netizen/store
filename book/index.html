@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="قوانين الروح — 81 قانونًا من قوانين الروح، تأليف د. فرقد المعمار وأ. فاتن البخاري." />
+<link rel="icon" href="data:," />
+<title>قوانين الروح — صفحة الكتاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0805;
+    --bg-2:#100d08;
+    --panel:#14100a;
+    --gold:#c6a15b;
+    --gold-bright:#ecd28f;
+    --gold-soft:#a9853f;
+    --ink:#f4ecd8;
+    --muted:#bcb096;
+    --faint:#8f8268;
+    --line:rgba(198,161,91,.26);
+    --line-soft:rgba(198,161,91,.14);
+    --bottom-padding:0px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; overflow-x:clip}
+  body{
+    margin:0; overflow-x:clip;
+    background:
+      radial-gradient(1100px 620px at 50% -140px, rgba(198,161,91,.13), transparent 62%),
+      radial-gradient(900px 700px at 50% 115%, rgba(198,161,91,.07), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Tajawal", system-ui, sans-serif;
+    font-weight:300;
+    line-height:2;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(198,161,91,.35); color:#fff8e7}
+  .amiri{font-family:"Amiri", serif}
+
+  .wrap{max-width:780px; margin:0 auto; padding:0 22px}
+  .wrap-wide{max-width:1020px; margin:0 auto; padding:0 22px}
+
+  /* ---------- ornaments ---------- */
+  .divider{display:flex; align-items:center; gap:14px; max-width:340px; margin:0 auto}
+  .divider::before,.divider::after{content:""; height:1px; flex:1;
+    background:linear-gradient(to left, transparent, var(--gold)); }
+  .divider::after{background:linear-gradient(to right, transparent, var(--gold))}
+  .divider span{width:9px; height:9px; background:var(--gold); transform:rotate(45deg); flex:none;
+    box-shadow:0 0 12px rgba(236,210,143,.55)}
+  .divider.small{max-width:200px; opacity:.75}
+
+  /* ---------- hero ---------- */
+  .hero{padding:68px 0 34px; text-align:center; position:relative; overflow:hidden}
+  .hero-eyebrow{
+    font-family:"Amiri", serif; font-weight:700;
+    font-size:clamp(28px, 6.6vw, 40px); line-height:1.6;
+    color:var(--gold-bright); margin:0 0 30px;
+    text-shadow:0 2px 22px rgba(0,0,0,.7), 0 0 30px rgba(236,210,143,.30);
+  }
+  .cover-stage{position:relative; max-width:440px; margin:0 auto}
+  .cover-stage::before{
+    content:""; position:absolute; inset:-56px -10px; z-index:0; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(236,210,143,.27), rgba(198,161,91,.10) 55%, transparent 75%);
+    filter:blur(8px);
+  }
+  .cover{
+    position:relative; z-index:1; border-radius:12px; overflow:hidden;
+    box-shadow:0 50px 110px rgba(0,0,0,.8), 0 18px 44px rgba(0,0,0,.55), 0 0 90px rgba(198,161,91,.20);
+    aspect-ratio:2/3; background:#0d0a06;
+  }
+  .cover img{width:100%; height:100%; object-fit:cover; display:block}
+  .cover-text{
+    position:absolute; inset-inline:0; bottom:0; z-index:2; padding:20px 18px 24px;
+    background:linear-gradient(to top, rgba(5,4,2,.92) 30%, rgba(5,4,2,.55) 62%, transparent);
+    text-align:center;
+  }
+  .cover-text h1{
+    font-family:"Amiri", serif; font-weight:700; margin:0;
+    font-size:clamp(44px, 11vw, 62px); line-height:1.35; color:var(--gold-bright);
+    text-shadow:0 2px 26px rgba(0,0,0,.8), 0 0 34px rgba(236,210,143,.35);
+  }
+  .cover-text h1.title-art{line-height:0; margin:0 0 2px}
+  .cover-text h1.title-art img{
+    display:block; width:100%; max-width:none; height:auto; margin-inline:0;
+    filter:drop-shadow(0 6px 22px rgba(0,0,0,.55));
+    -webkit-mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+    mask-composite:intersect;
+  }
+  .cover-text .byline{margin:6px 0 0; font-size:16.5px; color:#e9dcbc; font-weight:400}
+  .cover-text .byline b{font-weight:500; color:#fff3d6}
+  .buy-badge{
+    display:inline-block; margin:16px 0 0; padding:7px 26px 9px;
+    font-family:"Tajawal", sans-serif; font-size:16px; font-weight:700; letter-spacing:.02em;
+    color:#241a05; border-radius:999px;
+    background:linear-gradient(180deg, #f2dd9d 0%, #dfc075 45%, #c6a15b 80%, #a9853f 100%);
+    border:1px solid #f6e7b4;
+    box-shadow:0 10px 26px rgba(0,0,0,.5), 0 0 22px rgba(198,161,91,.35), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+
+  .hero-sub{
+    max-width:560px; margin:34px auto 0; font-size:19px; color:var(--muted); line-height:2.05;
+  }
+  .hero-sub strong{color:var(--ink); font-weight:500}
+
+  /* ---------- buy button ---------- */
+  .buy-zone{margin-top:32px; text-align:center}
+  .buy-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    min-height:60px; padding:14px 42px; border-radius:999px;
+    font-family:"Tajawal", sans-serif; font-size:20px; font-weight:700; letter-spacing:.01em;
+    color:#241a05; text-decoration:none;
+    background:linear-gradient(180deg, #f2dd9d 0%, #dfc075 38%, #c6a15b 72%, #a9853f 100%);
+    border:1px solid #f6e7b4;
+    box-shadow:0 14px 34px rgba(198,161,91,.30), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 6px rgba(90,64,10,.35);
+    transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  }
+  .buy-btn:hover{transform:translateY(-2px); filter:brightness(1.05);
+    box-shadow:0 20px 44px rgba(198,161,91,.38), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 6px rgba(90,64,10,.35)}
+  .buy-btn:active{transform:translateY(0)}
+  .buy-note{margin:14px auto 0; max-width:480px; font-size:14.5px; color:var(--faint); line-height:1.95}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{text-align:center; margin-bottom:34px}
+  .sec-head h2{
+    font-family:"Amiri", serif; font-weight:700; font-size:clamp(30px, 6.4vw, 40px);
+    color:var(--gold-bright); margin:0 0 16px; line-height:1.5;
+  }
+  .sec-head h2.art-h{line-height:0}
+  .sec-head h2 .art{
+    display:block; height:auto; margin:0 auto;
+    -webkit-mask-image:linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    mask-composite:intersect;
+  }
+  .art-w-about{width:min(430px, 90%)}
+  .art-w-inside{width:min(560px, 96%)}
+  .art-w-how{width:min(500px, 94%)}
+  .art-w-authors{width:min(360px, 86%)}
+  p.lead{font-size:18.5px; color:#ddd2b4; text-align:center; max-width:640px; margin:0 auto 20px}
+  p.body{font-size:17.5px; color:var(--muted); text-align:center; max-width:640px; margin:0 auto 18px}
+  p.body strong, p.lead strong{color:var(--ink); font-weight:500}
+
+  /* gold quote */
+  .gold-quote{
+    margin:44px auto 8px; max-width:620px; text-align:center; position:relative;
+    padding:40px 30px 34px; border:1px solid var(--line); border-radius:14px;
+    background:linear-gradient(180deg, rgba(198,161,91,.09), rgba(198,161,91,.03) 55%, transparent), var(--panel);
+  }
+  .gold-quote::before{
+    content:""; position:absolute; top:-6px; inset-inline-start:50%; transform:translateX(50%) rotate(45deg);
+    width:11px; height:11px; background:var(--gold);
+    box-shadow:0 0 0 6px var(--bg), 0 0 14px rgba(236,210,143,.6);
+  }
+  .gold-quote p{
+    font-family:"Amiri", serif; font-size:clamp(24px, 5.6vw, 31px); line-height:1.95; margin:0; color:var(--gold-bright);
+  }
+  .gold-quote cite{display:block; margin-top:16px; font-family:"Tajawal",sans-serif; font-style:normal;
+    font-size:14px; color:var(--faint); letter-spacing:.06em}
+
+  /* themes list */
+  .themes{max-width:640px; margin:38px auto 0}
+  .theme{
+    display:flex; gap:20px; align-items:flex-start; padding:26px 6px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .theme:first-child{border-top:1px solid var(--line-soft)}
+  .theme .num{
+    font-family:"Amiri", serif; font-size:34px; line-height:1.2; color:var(--gold);
+    min-width:52px; text-align:center; padding-top:2px;
+    text-shadow:0 0 18px rgba(198,161,91,.35);
+  }
+  .theme h3{font-family:"Amiri", serif; font-size:23px; font-weight:700; color:var(--ink); margin:0 0 6px; line-height:1.6}
+  .theme p{margin:0; font-size:16.5px; color:var(--muted); line-height:1.95}
+  .origin{
+    margin:40px auto 0; max-width:640px; text-align:center; font-size:17px; color:#cfc3a2;
+    padding:26px 24px; border-radius:12px; border:1px dashed rgba(198,161,91,.35);
+    background:rgba(198,161,91,.04); line-height:2.05;
+  }
+  .origin strong{color:var(--gold-bright); font-weight:500}
+
+  /* authors */
+  .authors{display:grid; grid-template-columns:1fr; gap:22px; max-width:680px; margin:6px auto 0}
+  @media (min-width:720px){ .authors{grid-template-columns:1fr 1fr} }
+  .author{
+    border:1px solid var(--line-soft); border-radius:14px; padding:34px 26px 28px; text-align:center;
+    background:linear-gradient(180deg, rgba(198,161,91,.06), transparent 60%), var(--bg-2);
+  }
+  .monogram{
+    width:74px; height:74px; margin:0 auto 18px; border-radius:50%;
+    border:1px solid var(--gold); display:flex; align-items:center; justify-content:center;
+    font-family:"Amiri", serif; font-size:32px; color:var(--gold-bright);
+    background:radial-gradient(circle at 50% 32%, rgba(236,210,143,.16), rgba(198,161,91,.04) 70%);
+    box-shadow:0 0 0 5px rgba(198,161,91,.07), 0 0 26px rgba(198,161,91,.14);
+  }
+  .author h3{font-family:"Amiri", serif; font-size:25px; font-weight:700; margin:0 0 4px; color:var(--ink); line-height:1.6}
+  .author .role{font-size:14.5px; color:var(--gold-bright); margin:0 0 14px; font-weight:400}
+  .author p{font-size:16px; color:var(--muted); margin:0; line-height:2}
+  .joint{margin:30px auto 0; text-align:center; font-size:17px; color:#ddd2b4; max-width:560px}
+  .joint strong{color:var(--gold-bright); font-weight:500}
+
+  /* finale */
+  .finale{
+    margin-top:70px; padding:58px 0 54px; text-align:center;
+    border-top:1px solid var(--line-soft);
+    background:radial-gradient(700px 340px at 50% 0%, rgba(198,161,91,.10), transparent 70%);
+  }
+  .finale h2{font-family:"Amiri", serif; font-weight:700; font-size:clamp(28px,6vw,38px);
+    color:var(--gold-bright); margin:18px 0 10px; line-height:1.6}
+  .finale p{font-size:17.5px; color:var(--muted); max-width:520px; margin:0 auto}
+  .finale .buy-zone{margin-top:30px}
+
+  footer{padding:34px 0 118px; text-align:center}
+  footer .f-title{font-family:"Amiri", serif; font-size:20px; color:var(--gold); margin:0 0 6px}
+  footer p{margin:0; font-size:13.5px; color:var(--faint)}
+
+  /* sticky buy bar */
+  .sticky-bar{
+    position:fixed; inset-inline:0; bottom:0; z-index:50;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:rgba(10,8,5,.9); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    transform:translateY(110%); transition:transform .35s ease;
+  }
+  .sticky-bar.show{transform:translateY(0)}
+  .sticky-bar .inner{max-width:780px; margin:0 auto; display:flex; align-items:center; gap:14px}
+  .sticky-bar .t{flex:1; min-width:0}
+  .sticky-bar .t b{display:block; font-family:"Amiri",serif; font-size:18px; color:var(--gold-bright); line-height:1.4; font-weight:700}
+  .sticky-bar .t span{font-size:13px; color:var(--faint); line-height:1.5; display:block}
+  .sticky-bar .buy-btn{min-height:52px; padding:10px 26px; font-size:17px; flex:none}
+  @media (max-width:480px){
+    .cover-text h1.title-art img{width:94%; margin-inline:3%}
+    .sticky-bar .t{display:none}
+    .sticky-bar .buy-btn{width:100%; padding:10px 16px; font-size:16.5px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .buy-btn, .sticky-bar{transition:none}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= الواجهة ================= -->
+  <header class="hero">
+    <div class="wrap-wide">
+      <p class="hero-eyebrow">81 قانونًا من قوانين الروح</p>
+
+      <div class="cover-stage">
+        <div class="cover">
+          <img src="assets/cover.webp" alt="غلاف كتاب قوانين الروح — أجنحة ذهبية مهيبة على خلفية داكنة" />
+          <div class="cover-text">
+            <h1 class="title-art"><img src="assets/title-art.webp" alt="قوانين الروح — بخط الثلث الذهبي المزخرف على سحابة سوداء بهالات ذهبية" /></h1>
+            <p class="byline">تأليف <b>د. فرقد المعمار</b> &nbsp;·&nbsp; <b>أ. فاتن البخاري</b></p>
+            <p style="margin:0"><span class="buy-badge">صفحة شراء الكتاب</span></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-sub">
+        كتابٌ لا يُشبه ما قرأتَه من قبل؛ صفحاته مكتوبةٌ بروحٍ هادئة،
+        وكلُّ قانونٍ فيه بابٌ يُفتح على <strong>سلامٍ داخليٍّ</strong> كنتَ تبحث عنه منذ زمن.
+      </p>
+
+      <div class="buy-zone" id="heroBuy">
+        <a class="buy-btn" href="https://buy.stripe.com/14A3cv74CarW69DbVx0co0L">احصل على الكتاب الآن — 65$</a>
+        <p class="buy-note">بعد الشراء تصلك النسخة التفاعلية الفخمة من الكتاب مباشرة، ومعها ملف الكتاب PDF.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= نبذة عن الكتاب ================= -->
+  <section aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="about-h" class="art-h"><img class="art art-w-about" src="assets/sec-about.webp" alt="عن هذا الكتاب" /></h2>
+        <div class="divider"><span></span></div>
+      </div>
+
+      <p class="lead">
+        «قوانين الروح» كتابٌ <strong>غير مسبوق</strong>: واحدٌ وثمانون قانونًا من قوانين الروح،
+        جُمعت في عملٍ واحدٍ يخاطب أعمقَ ما في الإنسان.
+      </p>
+      <p class="body">
+        حين تقرؤه ستشعر أن الكلمات لم تُكتب بقلمٍ عادي؛ فقد كُتب هذا الكتاب
+        <strong>وكأنَّ يدَ الروحِ نفسَها هي التي كتبته</strong> — ينساب بهدوء، ويصل إلى القلب
+        قبل أن يصل إلى العقل، كأنه يعرفك منذ زمنٍ بعيد.
+      </p>
+
+      <blockquote class="gold-quote">
+        <p>«ستشعر بهدوءٍ غريبٍ ينتابك… منذ اللحظة التي تبدأ فيها بقراءته»</p>
+        <cite>— من روح هذا الكتاب</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================= ماذا ستجد ================= -->
+  <section aria-labelledby="inside-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="inside-h" class="art-h"><img class="art art-w-inside" src="assets/sec-inside.webp" alt="ماذا ستجد في هذا الكتاب" /></h2>
+        <div class="divider"><span></span></div>
+      </div>
+
+      <p class="lead">
+        81 قانونًا، كلُّ قانونٍ منها <strong>قائمٌ بذاته</strong> — يُقرأ على مهل، ويُعاش على مهل،
+        ويعود إليه القلب كلما احتاج إلى نور.
+      </p>
+
+      <div class="themes">
+        <article class="theme">
+          <div class="num">١</div>
+          <div>
+            <h3>قوانين النفس</h3>
+            <p>مداخل هادئة إلى فهم النفس وأجزائها وجراحها القديمة، وكيف تستعيد النفس توازنها حين تُسمَع وتُحتضَن.</p>
+          </div>
+        </article>
+        <article class="theme">
+          <div class="num">٢</div>
+          <div>
+            <h3>قوانين القرين</h3>
+            <p>بصيرةٌ في صوت القرين ووسوسته وحضوره الخفي في حياتنا، وكيف يستعيد الإنسان سيادته على نفسه منه.</p>
+          </div>
+        </article>
+        <article class="theme">
+          <div class="num">٣</div>
+          <div>
+            <h3>قوانين العلاقات</h3>
+            <p>قوانين تمسّ الحب والتعلّق والحدود والقرب، لعلاقاتٍ أنقى وأصدق — مع النفس أولًا، ثم مع الآخرين.</p>
+          </div>
+        </article>
+        <article class="theme">
+          <div class="num">٤</div>
+          <div>
+            <h3>قوانين التشافي</h3>
+            <p>طريقٌ عمليٌّ وروحيٌّ في آنٍ واحد نحو التعافي من الألم والصدمات، خطوةً بعد خطوة، وبرحمةٍ لا بقسوة.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="origin">
+        هذا الكتاب <strong>ثمرةُ سنواتٍ</strong> من الجلسات العلاجية العميقة، وسنواتٍ من الدراسة
+        والتأمّل في <strong>علم النفس العميق</strong> —
+        تجربةٌ كاملة صيغت لتكون قوانين تُقرأ وتُعاش.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= كيف يعمل هذا الكتاب ================= -->
+  <section aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-h" class="art-h"><img class="art art-w-how" src="assets/sec-how.webp" alt="كيف يعمل هذا الكتاب" /></h2>
+        <div class="divider"><span></span></div>
+      </div>
+
+      <p class="lead">
+        هذا الكتاب <strong>إلكترونيٌّ تفاعلي</strong> — لا ينتظر أن تصل إليه،
+        بل يصلك أنت أينما كنت، ويُقرأ كما تُعاش قوانينه: <strong>ببساطةٍ وهدوء</strong>.
+      </p>
+
+      <div class="themes">
+        <article class="theme">
+          <div class="num">١</div>
+          <div>
+            <h3>يُفتح بضغطةٍ واحدة</h3>
+            <p>كتابٌ إلكترونيٌّ يُفتح ببساطة من أيِّ جهاز — هاتفك أو حاسوبك أو لوحك — بضغطةٍ واحدة، فتكون القوانين كلُّها بين يديك أينما كنت، ومتى احتاج إليها قلبك.</p>
+          </div>
+        </article>
+        <article class="theme">
+          <div class="num">٢</div>
+          <div>
+            <h3>أداة بحثٍ داخل الكتاب</h3>
+            <p>فيه أداة بحثٍ تبحث داخل نصوص القوانين الـ81 كلِّها، فتصل إلى أيِّ قانونٍ أو كلمةٍ فورًا — اكتب ما يدور في نفسك، وسيأخذك الكتاب إلى القانون الذي يخاطبه.</p>
+          </div>
+        </article>
+        <article class="theme">
+          <div class="num">٣</div>
+          <div>
+            <h3>تصميمٌ روحيٌّ هادئ</h3>
+            <p>صُمِّم الكتاب بتصميمٍ روحيٍّ هادئٍ يريح العين والنفس أثناء القراءة — ألوانٌ ساكنة، ومساحاتٌ واسعة، وقراءةٌ سلسة تنساب كما تنساب كلماته.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= عن المؤلفين ================= -->
+  <section aria-labelledby="authors-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="authors-h" class="art-h"><img class="art art-w-authors" src="assets/sec-authors.webp" alt="عن المؤلفين" /></h2>
+        <div class="divider"><span></span></div>
+      </div>
+
+      <div class="authors">
+        <article class="author">
+          <div class="monogram">ف</div>
+          <h3>د. فرقد المعمار</h3>
+          <p class="role">معالج نفسي وباحث</p>
+          <p>
+            معالجٌ نفسيٌّ متخصص في الصدمات والتشافي العاطفي والعلاقات، يعمل بمنهجَي
+            IFS وEMDR، يجمع في عمله بين عمق علم النفس ونور الروح.
+          </p>
+        </article>
+        <article class="author">
+          <div class="monogram">فـا</div>
+          <h3>أ. فاتن البخاري</h3>
+          <p class="role">مرشدة نفسية</p>
+          <p>
+            مرشدةٌ نفسية، وشريكةُ د. فرقد في العمل العلاجي وفي سلسلة
+            «القرين — مستشار العلاقات»، تحمل في إرشادها حضورًا إنسانيًا دافئًا
+            وبصيرةً قريبةً من القلب.
+          </p>
+        </article>
+      </div>
+
+      <p class="joint">كتابُ «قوانين الروح» وُلد من لقاء تجربتَيهما معًا — <strong>من تأليفهما المشترك</strong>، ومن سنواتٍ من العمل جنبًا إلى جنب مع النفس الإنسانية.</p>
+    </div>
+  </section>
+
+  <!-- ================= الشراء ================= -->
+  <div class="finale">
+    <div class="wrap">
+      <div class="divider small"><span></span></div>
+      <h2 class="amiri">دَع هذا الهدوء يبدأ من اليوم</h2>
+      <p>81 قانونًا بانتظارك — اقرأها على مهل، وعِشها على مهل، ودَع الروح تتكلّم.</p>
+      <div class="buy-zone">
+        <a class="buy-btn" href="https://buy.stripe.com/14A3cv74CarW69DbVx0co0L">احصل على الكتاب الآن — 65$</a>
+        <p class="buy-note">بعد الشراء تصلك النسخة التفاعلية الفخمة من الكتاب مباشرة، ومعها ملف الكتاب PDF.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p class="f-title">قوانين الروح</p>
+      <p>د. فرقد المعمار · أ. فاتن البخاري &nbsp;—&nbsp; © 2026</p>
+    </div>
+  </footer>
+
+  <!-- شريط شراء ثابت يظهر بعد تجاوز الواجهة -->
+  <div class="sticky-bar" id="stickyBar" aria-hidden="true">
+    <div class="inner">
+      <div class="t">
+        <b>قوانين الروح</b>
+        <span>81 قانونًا — النسخة التفاعلية الفخمة + ملف PDF</span>
+      </div>
+      <a class="buy-btn" href="https://buy.stripe.com/14A3cv74CarW69DbVx0co0L" tabindex="-1">احصل على الكتاب الآن — 65$</a>
+    </div>
+  </div>
+
+<script>
+  (function () {
+    var bar = document.getElementById('stickyBar');
+    var heroBuy = document.getElementById('heroBuy');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    var link = bar.querySelector('a');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var show = !e.isIntersecting && window.scrollY > 120;
+        bar.classList.toggle('show', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        if (link) link.tabIndex = show ? 0 : -1;
+      });
+    }, { threshold: 0 });
+    io.observe(heroBuy);
+  })();
+</script>
+</body>
+</html>
