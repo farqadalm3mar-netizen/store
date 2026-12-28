@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>التشافي من القرين المتمرد — صفحة المشاهدة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0d0c0a;
+        --bg-deep: #080706;
+        --surface: #161410;
+        --surface-2: #1c1913;
+        --gold: #c9a24b;
+        --gold-bright: #e6c87a;
+        --gold-dim: #8a713a;
+        --ink: #f2ecdd;
+        --ink-soft: #cfc6ae;
+        --muted: #9a9078;
+        --line: rgba(201, 162, 75, 0.28);
+        --line-soft: rgba(201, 162, 75, 0.14);
+      }
+
+      * { box-sizing: border-box; }
+
+      [hidden] { display: none !important; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 480px at 50% -120px, rgba(201, 162, 75, 0.10), transparent 65%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        background-color: var(--bg-deep);
+        color: var(--ink);
+        font-family: "Tajawal", "Noto Kufi Arabic", sans-serif;
+        line-height: 1.9;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button { font-family: inherit; }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        text-align: center;
+        padding: 64px 20px 8px;
+      }
+
+      h1.course-title {
+        font-family: "Amiri", "Noto Naskh Arabic", serif;
+        font-size: clamp(2.1rem, 7.5vw, 3.4rem);
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 0 0 14px;
+        color: var(--gold-bright);
+      }
+
+      .authors {
+        font-family: "Amiri", "Noto Naskh Arabic", serif;
+        font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      .rule {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: 420px;
+        margin: 30px auto;
+      }
+      .rule::before, .rule::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      }
+      .rule .diamond {
+        width: 8px; height: 8px;
+        background: var(--gold);
+        transform: rotate(45deg);
+        flex: none;
+      }
+
+      .meta {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 26px;
+        border: 1px solid var(--line-soft);
+        border-radius: 999px;
+        padding: 8px 26px;
+        background: rgba(201, 162, 75, 0.05);
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        margin: 0;
+      }
+      .meta b { color: var(--gold-bright); font-weight: 700; }
+
+      /* ---------- Lessons ---------- */
+      main { padding: 26px 0 10px; }
+
+      .lessons {
+        display: grid;
+        gap: 30px;
+        margin-top: 22px;
+      }
+
+      .lesson {
+        background: linear-gradient(180deg, var(--surface-2), var(--surface));
+        border: 1px solid var(--line-soft);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .lesson-head {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        padding: 22px 24px 16px;
+      }
+
+      .lesson-num {
+        font-family: "Amiri", serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--gold);
+        line-height: 1;
+        flex: none;
+        min-width: 44px;
+        text-align: center;
+        border-inline-end: 1px solid var(--line-soft);
+        padding-inline-end: 16px;
+      }
+
+      .lesson-title {
+        font-family: "Amiri", "Noto Naskh Arabic", serif;
+        font-size: clamp(1.2rem, 4.4vw, 1.5rem);
+        font-weight: 700;
+        line-height: 1.7;
+        margin: 0;
+        color: var(--gold-bright);
+        flex: 1;
+      }
+
+      .lesson-dur {
+        flex: none;
+        color: var(--gold-bright);
+        font-size: 0.9rem;
+        font-weight: 500;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 2px 14px;
+        background: rgba(201, 162, 75, 0.07);
+        white-space: nowrap;
+      }
+      .lesson-dur::before { content: "المدة "; color: var(--muted); font-size: 0.82rem; }
+
+      .player {
+        padding: 0 24px 24px;
+        text-align: center;
+      }
+
+      .poster {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background:
+          radial-gradient(420px 300px at 50% 38%, rgba(201, 162, 75, 0.13), transparent 70%),
+          #0a0908;
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+        color: var(--ink-soft);
+        cursor: pointer;
+        padding: 24px;
+      }
+      .poster:hover, .poster:focus-visible {
+        border-color: var(--line);
+        outline: none;
+      }
+      .play-circle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 84px; height: 84px;
+        border-radius: 50%;
+        border: 1px solid var(--gold-dim);
+        background: rgba(201, 162, 75, 0.10);
+        color: var(--gold-bright);
+        padding-inline-start: 6px;
+      }
+      .poster:hover .play-circle, .poster:focus-visible .play-circle {
+        background: rgba(201, 162, 75, 0.20);
+      }
+      .poster-text {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
+      .poster-hint {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .frame iframe {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+      }
+
+      .close-player {
+        margin-top: 14px;
+        min-height: 40px;
+        padding: 6px 22px;
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .close-player:hover, .close-player:focus-visible {
+        color: var(--gold-bright);
+        border-color: var(--gold-dim);
+        outline: none;
+      }
+
+      /* ---------- Purchase ---------- */
+      .buy {
+        margin: 56px 0 8px;
+        text-align: center;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 44px 24px 40px;
+        background:
+          radial-gradient(600px 220px at 50% 0%, rgba(201, 162, 75, 0.12), transparent 70%),
+          var(--surface);
+      }
+      .buy h2 {
+        font-family: "Amiri", serif;
+        font-size: clamp(1.5rem, 5.5vw, 2rem);
+        font-weight: 700;
+        margin: 0 0 10px;
+        color: var(--ink);
+      }
+      .buy p {
+        color: var(--ink-soft);
+        max-width: 520px;
+        margin: 0 auto 28px;
+        font-size: 1.02rem;
+      }
+      .buy-btn {
+        display: inline-block;
+        min-height: 52px;
+        padding: 12px 44px;
+        font-family: "Tajawal", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #1a1508;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border: 1px solid #a8842f;
+        border-radius: 999px;
+        text-decoration: none;
+        box-shadow: 0 6px 22px rgba(201, 162, 75, 0.25);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .buy-btn:hover, .buy-btn:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(201, 162, 75, 0.35);
+        outline: none;
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        text-align: center;
+        padding: 52px 20px 60px;
+      }
+      footer .rule { margin: 0 auto 28px; }
+      .booking-label {
+        color: var(--muted);
+        font-size: 0.98rem;
+        margin: 0 0 6px;
+      }
+      .whatsapp {
+        display: inline-block;
+        min-height: 44px;
+        padding: 6px 12px;
+        font-family: "Amiri", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        text-decoration: none;
+        direction: ltr;
+        unicode-bidi: embed;
+      }
+      .whatsapp:hover, .whatsapp:focus-visible { text-decoration: underline; outline: none; }
+
+      @media (max-width: 560px) {
+        header { padding-top: 44px; }
+        .lesson-head { flex-wrap: wrap; gap: 10px 14px; padding: 18px 18px 12px; }
+        .lesson-num { min-width: 34px; font-size: 1.6rem; padding-inline-end: 12px; }
+        .lesson-title { flex-basis: calc(100% - 60px); }
+        .lesson-dur { margin-inline-start: 48px; }
+        .player { padding: 0 14px 18px; }
+        .buy { padding: 36px 18px 32px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .buy-btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <h1 class="course-title">التشافي من القرين المتمرد</h1>
+      <p class="authors">د. فرقد المعمار — أ. فاتن البخاري</p>
+
+      <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
+
+      <p class="meta">
+        <span><b>٣٦ درسًا</b> مرتّبة بالتدرّج</span>
+        <span>المدة الإجمالية: <b>نحو ٥ ساعات و٢٨ دقيقة</b></span>
+      </p>
+    </header>
+
+    <main class="wrap">
+      <section class="lessons" aria-label="دروس الكورس">
+
+        <article class="lesson" data-file="1_IRD0wU81PG_mhW_4_Gyup_xcT1wLvIt">
+          <div class="lesson-head">
+            <span class="lesson-num">١</span>
+            <h2 class="lesson-title">المقدمة حول القرين</h2>
+            <span class="lesson-dur">٧:٤٦</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١: المقدمة حول القرين">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1OTn4mVwyP1jCaZx9sdJe2VQ25tpW99p6">
+          <div class="lesson-head">
+            <span class="lesson-num">٢</span>
+            <h2 class="lesson-title">The truth of the القرين between religious heritage and the Holy Quran</h2>
+            <span class="lesson-dur">٨:٤٨</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢: The truth of the القرين between religious heritage and the Holy Quran">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1tcjyW-XDwKFP1UVacDhh8YuJoW8GWDfI">
+          <div class="lesson-head">
+            <span class="lesson-num">٣</span>
+            <h2 class="lesson-title">تعريف الروح للقرين</h2>
+            <span class="lesson-dur">٩:٢٢</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٣: تعريف الروح للقرين">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1wLY-IOCi_6CCamvTV2JVTcsGmaOylJVK">
+          <div class="lesson-head">
+            <span class="lesson-num">٤</span>
+            <h2 class="lesson-title">الجن المتجول</h2>
+            <span class="lesson-dur">٨:٤٣</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٤: الجن المتجول">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1f_4oPnDvytZm989R9sNkjd_FCP61aEYh">
+          <div class="lesson-head">
+            <span class="lesson-num">٥</span>
+            <h2 class="lesson-title">التشافي من A wandering الجن</h2>
+            <span class="lesson-dur">٤:٠١</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٥: التشافي من A wandering الجن">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1yTDYiNQXmdY0b9SlYKRLDzgeQghgu_nj">
+          <div class="lesson-head">
+            <span class="lesson-num">٦</span>
+            <h2 class="lesson-title">عارض الجن</h2>
+            <span class="lesson-dur">٩:٣٩</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٦: عارض الجن">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="13c2gm39-JpCTEx4WAPTnHRP03ZyoWHxw">
+          <div class="lesson-head">
+            <span class="lesson-num">٧</span>
+            <h2 class="lesson-title">٧-الفرق بين الجن المتجول والقرين</h2>
+            <span class="lesson-dur">٩:٣٣</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٧: ٧-الفرق بين الجن المتجول والقرين">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="11X-XIKamRl4XnEVS8p-6yv4hGeuErTVc">
+          <div class="lesson-head">
+            <span class="lesson-num">٨</span>
+            <h2 class="lesson-title">استحواذ القرين على Cerebellum والنفس</h2>
+            <span class="lesson-dur">٩:٣٦</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٨: استحواذ القرين على Cerebellum والنفس">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1QBZGEZkjHwZ7lRLeuRYdW_m393xHqSJd">
+          <div class="lesson-head">
+            <span class="lesson-num">٩</span>
+            <h2 class="lesson-title">٩- الحظ العاثر</h2>
+            <span class="lesson-dur">٩:٣٠</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٩: ٩- الحظ العاثر">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="16uboKwAaCx1laxJqzw4JksmJ6Ww-nYkZ">
+          <div class="lesson-head">
+            <span class="lesson-num">١٠</span>
+            <h2 class="lesson-title">ردة الفعل المختلفة عند قراءة القران على الطائف وعارض الجن والقرين وضعف الهوية الشخصية</h2>
+            <span class="lesson-dur">٨:٠٣</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١٠: ردة الفعل المختلفة عند قراءة القران على الطائف وعارض الجن والقرين وضعف الهوية الشخصية">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1InhdBgt5rXUlNg1rzDQ7KAORe7lwSDeo">
+          <div class="lesson-head">
+            <span class="lesson-num">١١</span>
+            <h2 class="lesson-title">العكوسات والتعطيلات والقرين</h2>
+            <span class="lesson-dur">٤:١٦</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١١: العكوسات والتعطيلات والقرين">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="16oeaLX-j5kHZenbQZehgBYoUCmFyPD5e">
+          <div class="lesson-head">
+            <span class="lesson-num">١٢</span>
+            <h2 class="lesson-title">ابواب تمرد القرين</h2>
+            <span class="lesson-dur">٨:٤٧</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١٢: ابواب تمرد القرين">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1P-rO7QwFepfSiCtQBWKymBuuzknac9EH">
+          <div class="lesson-head">
+            <span class="lesson-num">١٣</span>
+            <h2 class="lesson-title">ابواب تمرد القرين 2</h2>
+            <span class="lesson-dur">٩:٥٢</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١٣: ابواب تمرد القرين 2">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1uliy2Q2_fo__oHh6lFtivDpUCc1IUrjH">
+          <div class="lesson-head">
+            <span class="lesson-num">١٤</span>
+            <h2 class="lesson-title">اعراض القرين الجسمانية</h2>
+            <span class="lesson-dur">٩:٤٤</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١٤: اعراض القرين الجسمانية">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1y8WkQNMZCCDASoQ58Zucrr1AdQmwPM4a">
+          <div class="lesson-head">
+            <span class="lesson-num">١٥</span>
+            <h2 class="lesson-title">الاعراض- تشكيل الالم 15</h2>
+            <span class="lesson-dur">٩:٤٧</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١٥: الاعراض- تشكيل الالم 15">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1cVFMJSm2ANhWo58OglHLzq39iRo6cIXs">
+          <div class="lesson-head">
+            <span class="lesson-num">١٦</span>
+            <h2 class="lesson-title">تدمير العلاقات16</h2>
+            <span class="lesson-dur">٨:٤٤</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١٦: تدمير العلاقات16">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1CkCfVBZZwuaknt4zYbFXV-CKImnY0KG5">
+          <div class="lesson-head">
+            <span class="lesson-num">١٧</span>
+            <h2 class="lesson-title">اكتشاف القرين</h2>
+            <span class="lesson-dur">٩:٥٠</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١٧: اكتشاف القرين">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1ztRuMGbatGlZZw8rJAyDfzuM0irxxf7j">
+          <div class="lesson-head">
+            <span class="lesson-num">١٨</span>
+            <h2 class="lesson-title">أمثلة على اكتشاف القرين</h2>
+            <span class="lesson-dur">٩:٤٥</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١٨: أمثلة على اكتشاف القرين">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1gcTE5AZqa3tRqIOFoLKnANY7FtFlVTlN">
+          <div class="lesson-head">
+            <span class="lesson-num">١٩</span>
+            <h2 class="lesson-title">كيف تم طمس القرين عن المشهد</h2>
+            <span class="lesson-dur">٩:٣٠</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ١٩: كيف تم طمس القرين عن المشهد">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1OTeztQTQW_Vi-LA-Ry10R4TG7p59guNL">
+          <div class="lesson-head">
+            <span class="lesson-num">٢٠</span>
+            <h2 class="lesson-title">لا تصدق عقلك لاتصدق نفسك</h2>
+            <span class="lesson-dur">٩:٤١</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢٠: لا تصدق عقلك لاتصدق نفسك">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1uBcIhU8PaqBxO_X-UdUeSEY-wTYHG2ou">
+          <div class="lesson-head">
+            <span class="lesson-num">٢١</span>
+            <h2 class="lesson-title">لا تصدق مشاعرك مشاعرك قرينك</h2>
+            <span class="lesson-dur">٩:٥٤</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢١: لا تصدق مشاعرك مشاعرك قرينك">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1fZ2Bkc_HHx-uDgI1xHr58Rv8V9_3cvCC">
+          <div class="lesson-head">
+            <span class="lesson-num">٢٢</span>
+            <h2 class="lesson-title">الطفل الداخلي و اللاوعي والشاكرات قرين</h2>
+            <span class="lesson-dur">٨:٥٣</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢٢: الطفل الداخلي و اللاوعي والشاكرات قرين">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1zRmqCJoVMMnvH_d4mRoBZ6LR5qUyKh-x">
+          <div class="lesson-head">
+            <span class="lesson-num">٢٣</span>
+            <h2 class="lesson-title">ماذا يفعل القرين إذا اكتشف انك اكتشفته ؟</h2>
+            <span class="lesson-dur">٩:٤٩</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢٣: ماذا يفعل القرين إذا اكتشف انك اكتشفته ؟">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1W9MboLJeR5X4Hmcs_vC1J1Y-yw8MJKPN">
+          <div class="lesson-head">
+            <span class="lesson-num">٢٤</span>
+            <h2 class="lesson-title">أأنك لمن المصدقين ؟</h2>
+            <span class="lesson-dur">٩:٤٧</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢٤: أأنك لمن المصدقين ؟">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1hlq51HouSmK_5q5ZqoZUFFZLe0sX_Xnw">
+          <div class="lesson-head">
+            <span class="lesson-num">٢٥</span>
+            <h2 class="lesson-title">الاستحواذ على سر التحليات الاربع</h2>
+            <span class="lesson-dur">٩:٤٦</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢٥: الاستحواذ على سر التحليات الاربع">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1Lz8iXZSMeOYZparxgcaIz-zURE1RC_v7">
+          <div class="lesson-head">
+            <span class="lesson-num">٢٦</span>
+            <h2 class="lesson-title">تفعيل الشهوة والجهاز العصبي لخدمته</h2>
+            <span class="lesson-dur">٩:٥٤</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢٦: تفعيل الشهوة والجهاز العصبي لخدمته">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1OA5GXpqKyZjICKMCjBNY59x3aP6XelFj">
+          <div class="lesson-head">
+            <span class="lesson-num">٢٧</span>
+            <h2 class="lesson-title">العناد ثم العناد</h2>
+            <span class="lesson-dur">٩:٢٦</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢٧: العناد ثم العناد">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1omhzVHV4msTxVtZ7RNB6s2SUOOBvc0UE">
+          <div class="lesson-head">
+            <span class="lesson-num">٢٨</span>
+            <h2 class="lesson-title">صيام القرين</h2>
+            <span class="lesson-dur">٩:٤٨</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢٨: صيام القرين">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1MogeZoWk8w2LSRaAg9B_QE56YZyLEcgc">
+          <div class="lesson-head">
+            <span class="lesson-num">٢٩</span>
+            <h2 class="lesson-title">لا تشتكي</h2>
+            <span class="lesson-dur">٩:٢٤</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٢٩: لا تشتكي">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1uIFebZmijqqvYC__ZISkMo8HDmc8EEyA">
+          <div class="lesson-head">
+            <span class="lesson-num">٣٠</span>
+            <h2 class="lesson-title">الرياضة والمغتسل البارد</h2>
+            <span class="lesson-dur">٩:٤٣</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٣٠: الرياضة والمغتسل البارد">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="18gAzpsBbDwux01-jfIAWPuMhTysEhJGT">
+          <div class="lesson-head">
+            <span class="lesson-num">٣١</span>
+            <h2 class="lesson-title">الخطوة 6 حب التنفيذ</h2>
+            <span class="lesson-dur">٩:٣٧</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٣١: الخطوة 6 حب التنفيذ">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1t3OsS3j4pOuAOKveQPPaVxK7XduaOxf7">
+          <div class="lesson-head">
+            <span class="lesson-num">٣٢</span>
+            <h2 class="lesson-title">البرنامج 7 الصلي والإحراق</h2>
+            <span class="lesson-dur">٩:٥٣</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٣٢: البرنامج 7 الصلي والإحراق">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1HS7eZgD0daZOi52-pg0jnXA1vvJuSJlr">
+          <div class="lesson-head">
+            <span class="lesson-num">٣٣</span>
+            <h2 class="lesson-title">اعادة البرمجة ضد القرين 33</h2>
+            <span class="lesson-dur">٩:٠٨</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٣٣: اعادة البرمجة ضد القرين 33">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1TS5JpQCiHQ6mIBH5DKzIjHwf337ySJN8">
+          <div class="lesson-head">
+            <span class="lesson-num">٣٤</span>
+            <h2 class="lesson-title">اعادة البرمجة ضد القرين2</h2>
+            <span class="lesson-dur">٩:١٥</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٣٤: اعادة البرمجة ضد القرين2">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1dBqDTMA6-D82UYHLleNp6NRg1UnP-d9F">
+          <div class="lesson-head">
+            <span class="lesson-num">٣٥</span>
+            <h2 class="lesson-title">اعادة البرمجة ضد القرين ج٢ …٣٥</h2>
+            <span class="lesson-dur">٨:٥٥</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٣٥: اعادة البرمجة ضد القرين ج٢ …٣٥">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+        <article class="lesson" data-file="1qE5f7zdZVLJEsjIZurZ54e1msBpJ0g4x">
+          <div class="lesson-head">
+            <span class="lesson-num">٣٦</span>
+            <h2 class="lesson-title">الخاتمة</h2>
+            <span class="lesson-dur">٩:٢٨</span>
+          </div>
+          <div class="player">
+            <button class="poster" type="button" aria-expanded="false" aria-label="تشغيل الدرس ٣٦: الخاتمة">
+              <span class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+              <span class="poster-text">شاهد الدرس</span>
+            </button>
+            <div class="frame" hidden></div>
+            <button class="close-player" type="button" hidden>إغلاق المشغّل</button>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="buy">
+        <h2>لم يصلك الكورس بعد؟</h2>
+        <p>احصل على الكورس كاملًا بدروسه الستة والثلاثين، وشاهده بترتيبه المتدرّج في أي وقت يناسبك.</p>
+        <a class="buy-btn" href="https://buy.stripe.com/fZucN5gFceIc7dHbVx0co0G">اشترِ الكورس — 76$</a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
+      <p class="booking-label">لحجز جلسة علاجية خاصة عن بُعد (عبر زوم) — واتساب:</p>
+      <a class="whatsapp" href="https://wa.me/17209494115">+1 720-949-4115</a>
+    </footer>
+
+    <script>
+      (function () {
+        var lessons = document.querySelectorAll(".lesson");
+        lessons.forEach(function (lesson) {
+          var fileId = lesson.getAttribute("data-file");
+          var poster = lesson.querySelector(".poster");
+          var frame = lesson.querySelector(".frame");
+          var closeBtn = lesson.querySelector(".close-player");
+
+          poster.addEventListener("click", function () {
+            var iframe = document.createElement("iframe");
+            iframe.src = "https://drive.google.com/file/d/" + fileId + "/preview";
+            iframe.setAttribute("allow", "autoplay; encrypted-media; fullscreen");
+            iframe.setAttribute("allowfullscreen", "");
+            iframe.setAttribute("title", "مشاهدة الدرس");
+            frame.appendChild(iframe);
+            frame.hidden = false;
+            poster.hidden = true;
+            closeBtn.hidden = false;
+            poster.setAttribute("aria-expanded", "true");
+          });
+
+          closeBtn.addEventListener("click", function () {
+            frame.innerHTML = "";
+            frame.hidden = true;
+            closeBtn.hidden = true;
+            poster.hidden = false;
+            poster.setAttribute("aria-expanded", "false");
+            poster.focus();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
