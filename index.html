@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>متجر فرقد المعمار وفاتن البخاري — الكورسات والجلسات العلاجية وكتاب قوانين الروح</title>
+    <meta name="description" content="متجر فرقد المعمار وفاتن البخاري، شريكا علم النفس القرآني: كورسات التشافي من القرين المتمرد والبوصلة الخفية، جلسات علاجية عن بُعد عبر زوم، وكتاب قوانين الروح." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+    </style>
+    <style>
+      :root{
+        --bg:#0d0b08;
+        --bg-soft:#12100b;
+        --surface:#181410;
+        --surface-2:#1f1a13;
+        --line:rgba(201,162,75,.24);
+        --line-soft:rgba(201,162,75,.13);
+        --gold:#c9a24b;
+        --gold-hi:#e8cd85;
+        --gold-deep:#8f6f2a;
+        --ink:#f3ecdc;
+        --muted:#b6ab93;
+        --faint:#8d8268;
+        --btn-ink:#1c1507;
+        --radius:14px;
+        --serif:"Amiri", serif;
+        --sans:"Tajawal", system-ui, sans-serif;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:var(--sans);font-size:17px;line-height:1.75;
+        -webkit-font-smoothing:antialiased;
+      }
+      img{display:block;max-width:100%}
+      a{color:var(--gold-hi)}
+      h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35;margin:0}
+      .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+      /* ---------- top bar ---------- */
+      .topbar{
+        position:sticky;top:0;z-index:40;
+        background:rgba(13,11,8,.88);backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line-soft);
+      }
+      .topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+      .brand{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+      .brand span{color:var(--gold)}
+      .brand .brand-sep{color:var(--faint);margin:0 2px}
+      .topnav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+      .topnav a{
+        color:var(--muted);text-decoration:none;font-weight:500;font-size:.98rem;
+        padding:8px 12px;border-radius:9px;min-height:2.25rem;display:inline-flex;align-items:center;
+      }
+      .topnav a:hover{color:var(--gold-hi);background:rgba(201,162,75,.08)}
+      .wa-btn{
+        background:var(--gold);color:var(--btn-ink)!important;font-weight:800;
+        border-radius:9px;padding:8px 16px;text-decoration:none;
+        display:inline-flex;align-items:center;min-height:2.25rem;
+      }
+      .wa-btn:hover{background:var(--gold-hi)}
+
+      /* ---------- hero ---------- */
+      .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+      .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+      .hero .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,11,8,.62),rgba(13,11,8,.78) 55%,var(--bg))}
+      .hero-in{position:relative;padding:74px 0 60px;text-align:center}
+      .hero .over{color:var(--gold);font-weight:700;letter-spacing:.02em;font-size:1rem;margin-bottom:10px}
+      .hero h1{font-size:clamp(2rem,6.2vw,3.6rem);color:var(--ink)}
+      .hero h1 .gold{color:var(--gold-hi)}
+      .hero h1 .h1-and{color:var(--muted);font-size:.62em;font-weight:400;margin:0 .12em}
+      .hero .role{font-family:var(--serif);font-size:clamp(1.25rem,3.4vw,1.7rem);color:var(--gold-hi);margin-top:6px}
+      .hero .with{color:var(--muted);margin-top:8px;font-size:1.02rem}
+      .hero p.lead{max-width:720px;margin:20px auto 0;color:#ddd3ba;font-size:1.08rem}
+      .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        font-family:var(--sans);font-weight:800;font-size:1.02rem;text-decoration:none;
+        border-radius:11px;padding:12px 26px;min-height:3rem;cursor:pointer;border:1px solid transparent;
+        transition:transform .15s ease, background .15s ease, border-color .15s ease;
+      }
+      .btn:active{transform:scale(.98)}
+      .btn-gold{background:var(--gold);color:var(--btn-ink)}
+      .btn-gold:hover{background:var(--gold-hi)}
+      .btn-ghost{background:rgba(13,11,8,.55);color:var(--ink);border-color:var(--line)}
+      .btn-ghost:hover{border-color:var(--gold);color:var(--gold-hi)}
+      .trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+      .trust span{
+        border:1px solid var(--line-soft);background:rgba(20,17,11,.72);color:var(--muted);
+        border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:500;
+      }
+      .trust b{color:var(--gold-hi);font-weight:700}
+      .btn-hero-main{
+        padding:16px 40px;font-size:1.16rem;border-radius:12px;
+        box-shadow:0 8px 28px rgba(201,162,75,.38);
+      }
+      .btn-hero-main:hover{box-shadow:0 10px 34px rgba(201,162,75,.55)}
+
+      /* ---------- sections ---------- */
+      section.block{padding:64px 0 8px;scroll-margin-top:86px}
+      .sec-head{text-align:center;margin-bottom:34px}
+      .sec-head .star{color:var(--gold);font-size:1.1rem;line-height:1}
+      .sec-head h2{font-size:clamp(1.8rem,5vw,2.5rem);margin-top:8px}
+      .sec-head p{color:var(--muted);max-width:640px;margin:10px auto 0}
+      .rule{width:120px;height:1px;background:linear-gradient(to left,transparent,var(--gold),transparent);margin:16px auto 0}
+
+      /* ---------- cards ---------- */
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .grid.two{grid-template-columns:repeat(2,1fr)}
+      .card{
+        background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);
+        padding:24px;display:flex;flex-direction:column;gap:10px;position:relative;
+      }
+      .card h3{font-size:1.42rem}
+      .card .tag{color:var(--muted);font-size:.99rem;flex:1}
+      .chips{display:flex;gap:8px;flex-wrap:wrap}
+      .chip{font-size:.85rem;color:var(--gold-hi);border:1px solid var(--line-soft);border-radius:999px;padding:3px 11px;background:rgba(201,162,75,.06);font-weight:500}
+      .price-row{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line-soft);padding-top:14px;margin-top:4px}
+      .price-block{display:flex;flex-direction:column;gap:5px;width:100%}
+      .price{font-size:1.9rem;font-weight:900;color:var(--gold-hi);font-family:var(--sans);line-height:1.2;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+      .price small{font-size:.85rem;color:var(--faint);font-weight:500}
+      .gulf-prices{font-size:.82rem;line-height:1.7;color:var(--faint);font-weight:500}
+      .card-actions{display:flex;gap:10px;flex-wrap:wrap}
+      .btn-buy{flex:1;background:var(--gold);color:var(--btn-ink)}
+      .btn-buy:hover{background:var(--gold-hi)}
+      .btn-details{background:transparent;color:var(--ink);border-color:var(--line)}
+      .btn-details:hover{border-color:var(--gold);color:var(--gold-hi)}
+      .badge{
+        position:absolute;top:-13px;inset-inline-start:20px;background:var(--gold);color:var(--btn-ink);
+        font-weight:800;font-size:.85rem;border-radius:999px;padding:4px 14px;box-shadow:0 4px 14px rgba(0,0,0,.45);
+      }
+      .card.featured{border-color:var(--gold);background:var(--surface-2)}
+
+      /* ---------- sessions spotlight (right under the hero) ---------- */
+      .sessions-spot{
+        background:linear-gradient(to bottom, rgba(201,162,75,.09), rgba(201,162,75,.025) 55%, rgba(201,162,75,0));
+        border-bottom:1px solid var(--line-soft);
+      }
+      .sessions-spot .sec-head h2{color:var(--gold-hi)}
+      .sessions-spot .card{border-color:var(--line)}
+      .sessions-spot .card.featured{
+        border-color:var(--gold);background:var(--surface-2);
+        box-shadow:0 14px 42px rgba(201,162,75,.22);
+      }
+      @media (min-width:901px){
+        .sessions-spot .card.featured{transform:translateY(-8px)}
+      }
+      .card.clickable{cursor:pointer}
+      .card.clickable:hover{border-color:var(--gold)}
+
+      /* ---------- what we do in the session ---------- */
+      .work-panel{
+        max-width:920px;margin:0 auto 30px;background:var(--surface);
+        border:1px solid var(--line);border-radius:var(--radius);padding:30px 30px 24px;
+      }
+      .work-panel h3{font-size:1.65rem;color:var(--gold-hi);text-align:center}
+      .work-panel .work-lead{color:#ddd3ba;margin:14px 0 0;text-align:center}
+      .work-panel .work-lead b{color:var(--gold-hi)}
+      .work-steps{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+      .work-steps li{display:flex;gap:14px;align-items:flex-start;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:11px;padding:15px 18px}
+      .work-steps .wnum{
+        flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);
+        color:var(--gold-hi);font-family:var(--serif);font-size:1.15rem;font-weight:700;
+        display:flex;align-items:center;justify-content:center;margin-top:2px;
+      }
+      .work-steps b{color:var(--ink)}
+      .work-steps p{margin:0;color:var(--muted)}
+      .work-close{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line-soft);color:#ddd3ba;text-align:center}
+      .work-close b{color:var(--gold-hi)}
+      .work-contact{margin:20px auto 0;text-align:center;color:var(--muted)}
+      .work-contact a{
+        display:inline-block;margin-top:8px;background:var(--gold);color:var(--btn-ink);font-weight:800;
+        text-decoration:none;border-radius:10px;padding:10px 22px;min-height:2.75rem;line-height:1.6;
+      }
+      .work-contact a:hover{background:var(--gold-hi)}
+      @media (max-width:600px){ .work-panel{padding:24px 18px 18px} }
+
+      .feature{
+        display:grid;grid-template-columns:1fr 1.15fr;gap:0;margin-bottom:20px;
+        background:var(--surface);border:1px solid var(--gold);border-radius:var(--radius);overflow:hidden;position:relative;
+      }
+      .feature .fig{min-height:300px}
+      .feature .fig img{width:100%;height:100%;object-fit:cover}
+      .feature .body{padding:30px;display:flex;flex-direction:column;gap:12px}
+      .feature h3{font-size:1.8rem}
+      .feature .tag{color:var(--muted);flex:1}
+
+      .banner{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-soft);margin-bottom:20px;position:relative}
+      .banner img{width:100%;height:230px;object-fit:cover;object-position:center 38%}
+      .banner figcaption{
+        position:absolute;bottom:0;right:0;left:0;padding:26px 24px 14px;color:#e9e1cd;font-family:var(--serif);font-size:1.15rem;
+        background:linear-gradient(to top,rgba(10,8,5,.88),transparent);
+      }
+
+      .book-card{
+        display:grid;grid-template-columns:1fr 1.2fr;gap:0;background:var(--surface);
+        border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;
+      }
+      .book-card .fig img{width:100%;height:100%;object-fit:cover;min-height:280px}
+      .book-card .body{padding:30px;display:flex;flex-direction:column;gap:12px}
+      .book-card h3{font-size:1.8rem}
+      .book-card .tag{color:var(--muted);flex:1}
+      .books-grid{align-items:stretch}
+      .books-grid .book-card{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+      .books-grid .book-card .fig img{height:300px;min-height:0}
+      .books-grid .book-card.cover-full .fig{background:#f4ecd9}
+      .books-grid .book-card.cover-full .fig img{height:auto;aspect-ratio:2/3;object-fit:contain}
+      .books-grid .book-card.cover-full.cover-dark .fig{background:#171208}
+
+      /* ---------- steps ---------- */
+      .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .step{background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px;text-align:center}
+      .step .num{
+        width:46px;height:46px;margin:0 auto 12px;border-radius:50%;border:1px solid var(--gold);
+        color:var(--gold-hi);font-family:var(--serif);font-size:1.35rem;font-weight:700;
+        display:flex;align-items:center;justify-content:center;
+      }
+      .step h3{font-size:1.25rem;margin-bottom:6px}
+      .step p{color:var(--muted);margin:0;font-size:.98rem}
+
+      /* ---------- faq ---------- */
+      .faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+      .faq details{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:4px 22px}
+      .faq summary{
+        cursor:pointer;font-weight:700;font-size:1.06rem;padding:14px 0;list-style:none;
+        display:flex;align-items:center;min-height:2.25rem;color:var(--ink);
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+";margin-inline-start:auto;color:var(--gold);font-size:1.5rem;font-weight:400;line-height:1}
+      .faq details[open ] summary::after{content:"–"}
+      .faq details p{color:var(--muted);margin:0 0 18px}
+
+      /* ---------- footer ---------- */
+      footer{margin-top:80px;border-top:1px solid var(--line-soft);background:var(--bg-soft)}
+      .foot-in{padding:38px 0 30px;text-align:center}
+      .foot-in .fname{font-family:var(--serif);font-size:1.5rem}
+      .foot-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+      .foot-links a{
+        border:1px solid var(--line);border-radius:10px;padding:10px 20px;color:var(--ink);
+        text-decoration:none;font-weight:700;display:inline-flex;align-items:center;min-height:2.75rem;
+      }
+      .foot-links a:hover{border-color:var(--gold);color:var(--gold-hi)}
+      .foot-note{color:var(--faint);font-size:.92rem}
+
+      /* ---------- product view ---------- */
+      #productView{display:none}
+      .back-btn{
+        display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);
+        color:var(--ink);border-radius:10px;padding:9px 18px;font-family:var(--sans);font-weight:700;
+        cursor:pointer;font-size:1rem;min-height:2.75rem;margin:26px 0 20px;
+      }
+      .back-btn:hover{border-color:var(--gold);color:var(--gold-hi)}
+      .p-hero{display:grid;grid-template-columns:1fr 1.25fr;gap:34px;align-items:start}
+      .p-hero .fig{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-soft)}
+      .p-hero .fig img{width:100%;height:100%;object-fit:cover;max-height:480px}
+      .p-hero h1{font-size:clamp(1.9rem,5.4vw,2.7rem)}
+      .p-hero .tagline{color:var(--gold-hi);font-family:var(--serif);font-size:1.25rem;margin-top:6px}
+      .p-buybox{
+        background:var(--surface);border:1px solid var(--gold);border-radius:var(--radius);
+        padding:22px;margin-top:22px;display:flex;flex-direction:column;gap:12px;
+      }
+      .p-buybox .prow{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+      .p-buybox .price{font-size:2.4rem}
+      .p-buybox .gulf-prices{font-size:.88rem}
+      .p-buybox .once{color:var(--faint);font-size:.95rem}
+      .p-desc{margin-top:34px;max-width:820px}
+      .p-desc h2,.p-points h2{font-size:1.55rem;margin-bottom:12px}
+      .p-desc p{color:#ddd3ba}
+      .p-points{margin-top:30px;max-width:820px}
+      .p-points ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+      .p-points li{
+        background:var(--surface);border:1px solid var(--line-soft);border-radius:11px;
+        padding:13px 18px;color:#e6dcc4;display:flex;gap:12px;align-items:flex-start;
+      }
+      .p-points li::before{content:"✦";color:var(--gold);flex:none;margin-top:2px}
+      .p-note{
+        margin-top:28px;max-width:820px;background:rgba(201,162,75,.07);
+        border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;color:#e6dcc4;
+      }
+      .p-note b{color:var(--gold-hi)}
+
+      @media (max-width:900px){
+        .grid,.grid.two,.steps{grid-template-columns:1fr 1fr}
+        .feature,.book-card,.p-hero{grid-template-columns:1fr}
+        .feature .fig{min-height:220px}
+        .feature .fig img{max-height:300px}
+      }
+      @media (max-width:600px){
+        .grid,.grid.two,.steps{grid-template-columns:1fr}
+        .brand{font-size:1.02rem;white-space:normal;line-height:1.45}
+        body{font-size:16px}
+        .hero-in{padding:52px 0 44px}
+        .topnav a{padding:8px 8px;font-size:.93rem}
+        section.block{padding:48px 0 4px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .btn{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#home">فرقد <span>المعمار</span> <span class="brand-sep" aria-hidden="true">·</span> فاتن <span>البخاري</span></a>
+        <nav class="topnav" aria-label="أقسام المتجر">
+          <a href="#courses">الكورسات</a>
+          <a href="#sessions">الجلسات العلاجية</a>
+          <a href="#book">الكتب</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+          <a class="wa-btn" href="https://wa.me/17209494115" target="_blank" rel="noopener">واتساب</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="homeView">
+      <!-- ================= HERO ================= -->
+      <div class="hero">
+        <img class="bg" src="assets/hero.webp" alt="" />
+        <div class="shade"></div>
+        <div class="wrap hero-in">
+          <div class="over">متجر</div>
+          <h1>فرقد <span class="gold">المعمار</span> <span class="h1-and">و</span> فاتن <span class="gold">البخاري</span></h1>
+          <div class="role">مؤسسا علم النفس القرآني</div>
+          <div class="with">شريكان في التأليف والعلاج والتدريس</div>
+          <p class="lead">كورسات علاجية وجلسات خاصة تجمع بين علم النفس الحديث — IFS وEMDR — وبين فهم القرين والصوت الداخلي في ضوء القرآن: من اكتشاف الصوت الذي يسكنك، إلى فكّ الاندماج معه والتشافي منه.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold btn-hero-main" href="#sessions">احجز جلسة علاجية</a>
+            <a class="btn btn-ghost" href="#courses">تصفّح الكورسات</a>
+          </div>
+          <div class="trust">
+            <span>دفع آمن عبر <b>Stripe</b></span>
+            <span>جميع الجلسات <b>عن بُعد عبر زوم</b></span>
+            <span>الأسعار بالدولار — <b>دفعة واحدة</b></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= SESSIONS (spotlight, right under the hero) ================= -->
+      <section class="block sessions-spot" id="sessions">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="star">✦</div>
+            <h2>الجلسات العلاجية الخاصة — عن بُعد عبر زوم</h2>
+            <p>جلسات فردية عن بُعد عبر تطبيق زوم، من أي مكان في العالم. بعد إتمام الدفع حدّد موعدك عبر واتساب.</p>
+            <div class="rule"></div>
+          </div>
+          <figure class="banner" style="margin-top:0">
+            <img src="assets/session.webp" alt="غرفة هادئة بإضاءة فجر دافئة — أجواء الجلسة العلاجية عن بُعد" />
+            <figcaption>جلستك الخاصة… من مكانك، وبخصوصية تامة</figcaption>
+          </figure>
+          <div class="work-panel">
+            <h3>ماذا نقدم في الجلسة؟</h3>
+            <p class="work-lead">علاج <b>غير مسبوق</b> يجمع — <b>ولأول مرة</b> — بين جناحين ظلّا منفصلين طويلًا: العلاج النفسي الطبي العلمي المعترف به عالميًا، مثل تقنية <b>EMDR</b> ومنهج <b>IFS</b>، وبين علاج <b>إخراج القرين المتمرد</b> وفكّ سيطرته على النفس. فالاضطراب نادرًا ما يسكن طبقة واحدة: صدمة قديمة في طبقة، وجزء داخلي مجروح في طبقة ثانية، وقرين متمرد يغذّي الاثنين من طبقة ثالثة — ومعالجة طبقة واحدة وترك الباقي هي سبب عودة الأعراض عند كثيرين، مهما طالت سنوات العلاج.</p>
+            <ul class="work-steps">
+              <li><span class="wnum">١</span><p><b>نبدأ بالتشخيص والتمييز:</b> نسمع قصتك كاملة، ونحدّد أين يسكن اضطرابك فعلًا — في الصدمة، أم في الأجزاء الداخلية، أم في القرين — قبل أي تدخّل، فلا علاج صحيح بلا تشخيص صحيح.</p></li>
+              <li><span class="wnum">٢</span><p><b>بـ EMDR نعالج الجذر النفسي:</b> الصدمات والذكريات العالقة التي ما زالت تُشغّل الألم والخوف والقلق حتى اليوم، بتقنية مثبتة علميًا ومعترف بها في الإرشادات العلاجية العالمية.</p></li>
+              <li><span class="wnum">٣</span><p><b>بـ IFS نعيد ترتيب الداخل:</b> نرسم خريطة أجزائك الداخلية، ونفكّ الاندماج بينك وبين الأجزاء المجروحة والمثقلة، لتستعيد أنت مقعد القيادة في نفسك بدل أن تقودك جروحك.</p></li>
+              <li><span class="wnum">٤</span><p><b>ثم نُخرج القرين المتمرد:</b> نكشف صوته وحيله وتزيينه، ونفكّ ارتباطه بك، ونخرجه من موقع التأثير والقيادة — وهي الخطوة التي لا يقدّمها العلاج النفسي التقليدي وحده، ولا يقدّمها العلاج الروحي وحده.</p></li>
+              <li><span class="wnum">٥</span><p><b>ونختم بالتثبيت والتحصين:</b> إرشادات وخطة عملية واضحة لما بعد الجلسة، حتى يثبت التحرّر ولا يعود الاضطراب من الباب الذي خرج منه.</p></li>
+            </ul>
+            <p class="work-close">لماذا يختار مراجعونا هذا الدمج؟ لأنهم جرّبوا أن يُعالَج <b>نصف المشكلة</b>… هنا تُعالَج المشكلة كاملة، من جذورها الثلاثة، في مكان واحد، ومع معالج واحد يفهم الطبقتين معًا. والحجز أسهل مما تظن: <b>ادفع بأمان عبر Stripe بدفعة واحدة</b>، ثم راسلنا واتساب لتحديد موعدك — جلستك من بيتك، عبر زوم، وبخصوصية تامة؛ بلا قوائم انتظار طويلة، وبلا تنقّل بين معالجين.</p>
+            <p class="work-contact">للتواصل بعد الحجز — راسلنا واتساب على الرقم:<br /><a href="https://wa.me/17209494115" target="_blank" rel="noopener"><span dir="ltr">+1 720-949-4115</span></a></p>
+          </div>
+          <div class="grid" id="sessionGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= COURSES ================= -->
+      <section class="block" id="courses">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="star">✦</div>
+            <h2>الكورسات العلاجية</h2>
+            <p>منهج متكامل في فهم القرين والتشافي منه — من الكورس الكامل إلى الجلسات المركّزة القصيرة.</p>
+            <div class="rule"></div>
+          </div>
+          <div id="featuredCourse"></div>
+          <div class="grid" id="courseGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= BOOK ================= -->
+      <section class="block" id="book">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="star">✦</div>
+            <h2>الكتب</h2>
+            <div class="rule"></div>
+          </div>
+          <div id="bookSlot"></div>
+        </div>
+      </section>
+
+      <!-- ================= HOW ================= -->
+      <section class="block" id="how">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="star">✦</div>
+            <h2>كيف تطلب؟</h2>
+            <div class="rule"></div>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="num">١</div>
+              <h3>اختر</h3>
+              <p>اختر الكورس أو الجلسة المناسبة لك، واقرأ صفحة التفاصيل كاملة قبل الشراء.</p>
+            </div>
+            <div class="step">
+              <div class="num">٢</div>
+              <h3>ادفع بأمان</h3>
+              <p>اضغط «اشترِ الآن» وادفع بالبطاقة عبر Stripe — السعر بالدولار الأمريكي، دفعة واحدة.</p>
+            </div>
+            <div class="step">
+              <div class="num">٣</div>
+              <h3>ابدأ</h3>
+              <p>للجلسات: راسلنا واتساب لتحديد الموعد. وللكورسات: يُفعَّل وصولك، وإن تأخر راسلنا وسنفعّله فورًا.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="block" id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="star">✦</div>
+            <h2>الأسئلة الشائعة</h2>
+            <div class="rule"></div>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>كيف أدفع؟ وهل الدفع آمن؟</summary>
+              <p>جميع المدفوعات تتم بالبطاقة البنكية عبر منصة Stripe العالمية الآمنة والمشفّرة. الأسعار كلها بالدولار الأمريكي وتُدفع مرة واحدة — لا اشتراكات ولا دفعات خفية.</p>
+            </details>
+            <details>
+              <summary>كيف تتم الجلسات العلاجية؟</summary>
+              <p>كل الجلسات عن بُعد عبر تطبيق زوم، من أي مكان في العالم — لا توجد جلسات حضورية. والجلسة الشاملة تتم بالصوت فقط، دون صورة.</p>
+            </details>
+            <details>
+              <summary>دفعت ثمن جلسة… كيف أحدد موعدي؟</summary>
+              <p>بعد إتمام الدفع راسلنا عبر واتساب على الرقم ‎+1 720-949-4115‎ وسنحدد معك الموعد المناسب لك.</p>
+            </details>
+            <details>
+              <summary>دفعت ثمن كورس ولم يصلني الوصول، ماذا أفعل؟</summary>
+              <p>راسلنا عبر واتساب وسنفعّل وصولك فورًا. احتفظ بإيصال الدفع من Stripe لتسريع التفعيل.</p>
+            </details>
+            <details>
+              <summary>هل أستطيع الشراء من خارج أمريكا؟</summary>
+              <p>نعم؛ الدفع بالبطاقة عبر Stripe متاح دوليًا، والكورسات والجلسات كلها عن بُعد، فتصل إليك أينما كنت.</p>
+            </details>
+            <details>
+              <summary>ما الفرق بين الجلسة المتوسطة والجلسة الشاملة؟</summary>
+              <p>المتوسطة (ساعة ونصف) تركّز على جانب واحد تختاره: النفسي فقط أو الروحي فقط. أما الشاملة (3 ساعات) فتعالج الجوانب الثلاثة معًا — النفسية والروحية والإيمانية — بثلاث تقنيات في جلسة واحدة: EMDR وIFS وإخراج الكيانات، وهي التي ننصح بها.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="wrap foot-in">
+          <div class="fname">فرقد المعمار و فاتن البخاري</div>
+          <p style="color:var(--muted);margin:6px 0 0">علم النفس القرآني — علاج الصدمات والعلاقات، وفهم القرين والصوت الداخلي</p>
+          <div class="foot-links">
+            <a href="https://wa.me/17209494115" target="_blank" rel="noopener">حجز واستفسار — واتساب</a>
+            <a href="https://linktr.ee/farqad111" target="_blank" rel="noopener">كل الروابط — Linktree</a>
+          </div>
+          <div class="foot-note">جميع الأسعار بالدولار الأمريكي، دفعة واحدة · الدفع عبر Stripe · الجلسات عن بُعد عبر زوم</div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ================= PRODUCT VIEW ================= -->
+    <div id="productView">
+      <div class="wrap">
+        <button class="back-btn" id="backBtn" type="button">→ عودة إلى المتجر</button>
+        <div id="productBody"></div>
+        <div style="height:70px"></div>
+      </div>
+    </div>
+
+    <script>
+      var WA = "https://wa.me/17209494115";
+      var SESSION_NOTE = "بعد إتمام الدفع، راسلنا عبر <b>واتساب</b> لتحديد موعد جلستك — وسننسّق معك الوقت المناسب. الجلسة فردية وخاصة، وتتم عن بُعد عبر تطبيق زوم.";
+      var SESSION_WORK = {
+        lead: "علاج <b>غير مسبوق</b> يجمع — <b>ولأول مرة</b> — بين جناحين ظلّا منفصلين طويلًا: العلاج النفسي الطبي العلمي المعترف به عالميًا، مثل تقنية <b>EMDR</b> ومنهج <b>IFS</b>، وبين علاج <b>إخراج القرين المتمرد</b> وفكّ سيطرته على النفس. فالاضطراب نادرًا ما يسكن طبقة واحدة: صدمة قديمة في طبقة، وجزء داخلي مجروح في طبقة ثانية، وقرين متمرد يغذّي الاثنين من طبقة ثالثة — ومعالجة طبقة واحدة وترك الباقي هي سبب عودة الأعراض عند كثيرين، مهما طالت سنوات العلاج.",
+        steps: [
+          "<b>نبدأ بالتشخيص والتمييز:</b> نسمع قصتك كاملة، ونحدّد أين يسكن اضطرابك فعلًا — في الصدمة، أم في الأجزاء الداخلية، أم في القرين — قبل أي تدخّل، فلا علاج صحيح بلا تشخيص صحيح.",
+          "<b>بـ EMDR نعالج الجذر النفسي:</b> الصدمات والذكريات العالقة التي ما زالت تُشغّل الألم والخوف والقلق حتى اليوم، بتقنية مثبتة علميًا ومعترف بها في الإرشادات العلاجية العالمية.",
+          "<b>بـ IFS نعيد ترتيب الداخل:</b> نرسم خريطة أجزائك الداخلية، ونفكّ الاندماج بينك وبين الأجزاء المجروحة والمثقلة، لتستعيد أنت مقعد القيادة في نفسك بدل أن تقودك جروحك.",
+          "<b>ثم نُخرج القرين المتمرد:</b> نكشف صوته وحيله وتزيينه، ونفكّ ارتباطه بك، ونخرجه من موقع التأثير والقيادة — وهي الخطوة التي لا يقدّمها العلاج النفسي التقليدي وحده، ولا يقدّمها العلاج الروحي وحده.",
+          "<b>ونختم بالتثبيت والتحصين:</b> إرشادات وخطة عملية واضحة لما بعد الجلسة، حتى يثبت التحرّر ولا يعود الاضطراب من الباب الذي خرج منه."
+        ],
+        close: "لماذا يختار مراجعونا هذا الدمج؟ لأنهم جرّبوا أن يُعالَج <b>نصف المشكلة</b>… هنا تُعالَج المشكلة كاملة، من جذورها الثلاثة، في مكان واحد، ومع معالج واحد يفهم الطبقتين معًا. والحجز أسهل مما تظن: <b>ادفع بأمان عبر Stripe بدفعة واحدة</b>، ثم راسلنا واتساب لتحديد موعدك — جلستك من بيتك، عبر زوم، وبخصوصية تامة؛ بلا قوائم انتظار طويلة، وبلا تنقّل بين معالجين."
+      };
+      var COURSE_NOTE = "بعد إتمام الدفع يُفعَّل وصولك إلى الكورس. إن لم يصلك الوصول، راسلنا عبر <b>واتساب</b> وسنفعّله لك فورًا.";
+
+      var PRODUCTS = [
+        {
+          id: "qareen-full", cat: "course", featured: true,
+          title: "التشافي من القرين المتمرد",
+          tagline: "الكورس العلاجي الكامل",
+          cardTag: "الكورس الأكبر والأشمل في موضوع القرين: 36 درسًا بالفيديو تأخذك من التعرّف على القرين المتمرد وسماع صوته بوضوح، إلى فكّ الاندماج معه وإخراجه من موقع القيادة الداخلية.",
+          price: 76, sar: 285, aed: 279, qar: 277, kwd: 23, bhd: 29, omr: 29, img: "assets/mirror.webp",
+          imgAlt: "رسم فني لشخص يقف أمام مرآة داكنة يظهر فيها ظلّه الآخر — رمز القرين",
+          meta: ["36 درسًا بالفيديو", "نحو 5 ساعات ونصف", "يُفعَّل الوصول بعد الدفع"],
+          desc: [
+            "هذا هو الكورس العلاجي الكامل لفرقد المعمار في موضوع القرين المتمرد — الصوت الذي يسكن الإنسان، يوسوس له، يزيّن له، ويقوده من حيث لا يشعر. على امتداد 36 درسًا بالفيديو (نحو خمس ساعات ونصف) تبني فهمًا عميقًا لهذا الصوت: من أين يأتي، وكيف يتمرّد، وكيف يستعيد الإنسان سيادته عليه.",
+            "يجمع الكورس بين العلاج النفسي الحديث — وفي مقدمته منهج الأنظمة الأسرية الداخلية IFS وفكّ الاندماج — وبين الفهم القرآني والروحي العميق للقرين، ليقدّم طريقًا علاجيًا متكاملًا لا يكتفي بالفهم النظري، بل يصل إلى جلسات الإخراج الموجهة والتثبيت العملي."
+          ],
+          points: [
+            "من هو القرين المتمرد، وكيف يتمرّد على صاحبه؟",
+            "تشخيص صوت القرين وجُمَله المتكررة في رأسك",
+            "الاندماج والفصل: الفرق بينك وبين الصوت الذي يسكنك",
+            "المسرح العقلي: صورة القرين وانعكاساتها في حياتك وعلاقاتك",
+            "جلسات الإخراج الموجّهة خطوة بخطوة",
+            "التثبيت بعد الإخراج وخطة متابعة عملية"
+          ],
+          buy: "https://buy.stripe.com/fZucN5gFceIc7dHbVx0co0G",
+          buyLabel: "اشترِ الآن", note: COURSE_NOTE
+        },
+        {
+          id: "compass", cat: "course",
+          title: "البوصلة الخفية",
+          tagline: "التمييز بين صوت الروح والقرين والصدمة النفسية",
+          cardTag: "ثلاثة أصوات تتكلم في داخلك… كيف تميّز بينها؟ كورس يبني بوصلتك الداخلية لتعرف مصدر كل خاطر قبل أن تطيعه.",
+          price: 44, sar: 165, aed: 162, qar: 160, kwd: 14, bhd: 17, omr: 17,
+          meta: ["8 دروس"],
+          desc: [
+            "ليس كل صوت في داخلك صوتك. في داخلك تتكلم الروح بصفائها، ويتكلم القرين بتزيينه، وتتكلم الصدمة النفسية القديمة متنكّرة في صورة «حقيقة» لا تُناقش. الخلط بين هذه الأصوات الثلاثة هو أصل كثير من الحيرة والقرارات الخاطئة.",
+            "في ثمانية دروس يبني هذا الكورس «بوصلتك الخفية»: معايير عملية للتمييز بين الأصوات الثلاثة لحظة بلحظة، حتى تعرف من يتكلم فيك قبل أن تتحرك."
+          ],
+          points: [
+            "الفروق الجوهرية بين صوت الروح وصوت القرين",
+            "كيف تتكلم الصدمة النفسية متنكّرة في صورة حقيقة",
+            "علامات عملية للتمييز بين الأصوات لحظة بلحظة",
+            "تدريبات على ضبط البوصلة في المواقف اليومية"
+          ],
+          buy: "https://buy.stripe.com/00w3cvcoWgQk69DgbN0co0I",
+          buyLabel: "اشترِ الآن", note: COURSE_NOTE
+        },
+        {
+          id: "master-thoughts", cat: "course",
+          title: "هل أنت سيد أفكارك أم ضحية القرين؟",
+          tagline: "من يجلس على مقعد القيادة في عقلك؟",
+          cardTag: "أفكارك ليست كلها منك. 31 محاضرة تفحص من يقود تفكيرك فعلًا، وكيف تستعيد السيادة على عقلك وقراراتك.",
+          price: 49, sar: 184, aed: 180, qar: 178, kwd: 15, bhd: 18, omr: 19,
+          meta: ["31 محاضرة"],
+          desc: [
+            "أخطر استعمار هو استعمار العقل من الداخل: أن تأتيك الفكرة بصوتك أنت، فتصدّق أنها فكرتك، وتطيعها وهي من قرينك. هذا الكورس — في 31 محاضرة — يفحص سؤالًا واحدًا بعمق: من يجلس فعلًا على مقعد القيادة في عقلك؟",
+            "تتعلم كيف يصنع القرين أفكارًا تبدو وكأنها أفكارك، وكيف تختبر كل فكرة قبل تصديقها، وخطوات عملية لاستعادة السيادة على التفكير والقرار."
+          ],
+          points: [
+            "خريطة الأصوات التي تتنازع قيادة أفكارك",
+            "كيف يصنع القرين أفكارًا تبدو وكأنها أفكارك أنت",
+            "اختبارات عملية: من صاحب هذه الفكرة؟",
+            "خطوات استعادة السيادة على العقل والقرار"
+          ],
+          buy: "https://buy.stripe.com/dRmdR99cK1VqfKde3F0co0J",
+          buyLabel: "اشترِ الآن", note: COURSE_NOTE
+        },
+        {
+          id: "deception", cat: "course",
+          title: "خداع القرين",
+          tagline: "حين يزيّن لك القبيح حتى تراه جميلًا",
+          cardTag: "أخطر أسلحة القرين ليس الصراخ بل التزيين. 17 درسًا تكشف حيل الخداع واحدة واحدة، لتسقط قبل أن تصل إليك.",
+          price: 50, sar: 188, aed: 184, qar: 182, kwd: 15, bhd: 19, omr: 19,
+          meta: ["17 درسًا"],
+          desc: [
+            "القرين نادرًا ما يأمرك بصوت غريب؛ إنه يزيّن: يجعل القبيح جميلًا، والضرر نافعًا، والانزلاق «خطوة صغيرة لا تضر». بهذا الخداع الناعم سقط كثيرون وهم يظنون أنهم اختاروا بأنفسهم.",
+            "هذا الكورس — في 17 درسًا — يكشف حيل التزيين والخداع في العلاقات والقرارات والعبادة، ويبني فيك مناعة وعيٍ تلتقط الحيلة لحظة حدوثها، لا بعد فوات الأوان."
+          ],
+          points: [
+            "التزيين: سلاح القرين الأول، وكيف يعمل",
+            "حيل الخداع في العلاقات والقرارات والعبادة",
+            "كيف يقلب القرين الحقائق ويبرّر الانزلاق",
+            "تحصينات عملية ضد الخداع المتكرر"
+          ],
+          buy: "https://buy.stripe.com/eVqcN560y2Zu2Xr3p10co0K",
+          buyLabel: "اشترِ الآن", note: COURSE_NOTE
+        },
+        {
+          id: "five-questions", cat: "course",
+          title: "الأسئلة الخمسة الكاشفة لفكّ الاندماج",
+          tagline: "ستكتشف أنك اثنان… لا واحد",
+          cardTag: "تقنية عملية من خمسة أسئلة تكشف اندماجك مع مشاعرك وأفكارك، وتعيدك من ردّ الفعل التلقائي إلى الاختيار الواعي.",
+          price: 65, sar: 244, aed: 239, qar: 237, kwd: 20, bhd: 24, omr: 25,
+          meta: ["كورس فيديو", "تقنية عملية من خمسة أسئلة", "للمعالجين والمهتمين بفهم النفس"],
+          desc: [
+            "حين يندمج الإنسان مع شعوره يقول: «أنا خائف»… «أنا غاضب»… فيصير هو والشعور شيئًا واحدًا، ويتحرك الشعور به كما يشاء. هذا الكورس يقدّم تقنية عملية من خمسة أسئلة واضحة تكشف هذا الاندماج مع المشاعر والأفكار، وتعيد بينك وبينها مسافة الوعي: من «أنا هذا الشعور» إلى «هناك شعور داخلي أعيشه وأستطيع التعامل معه» — التمييز بين هويتك والشعور العابر الذي يمرّ بك.",
+            "تتدرّب في الكورس على تطبيق الأسئلة الخمسة على حالات واقعية: الخوف، والغضب، والعار، والذنب، والوسواس، والناقد الداخلي — لتنتقل من ردّ الفعل التلقائي إلى الاختيار الواعي. يناسب الكورس المعالجين — وخصوصًا ممارسي EMDR وIFS — والمدربين والمرشدين الأسريين، وكل من يريد فهم نفسه بعمق أكبر. وهو مادة تعليمية وتدريبية، وليس بديلًا عن العلاج الفردي."
+          ],
+          points: [
+            "تمييز الهوية عن الشعور: «هناك شعور داخلي» بدل «أنا هذا الشعور»",
+            "خمسة أسئلة واضحة لكشف الاندماج مع المشاعر والأفكار",
+            "تطبيق عملي على حالات واقعية: الخوف، الغضب، العار، الذنب، الوسواس، الناقد الداخلي",
+            "الانتقال من ردّ الفعل التلقائي إلى الاختيار الواعي",
+            "يناسب المعالجين (خصوصًا ممارسي EMDR وIFS) والمدربين والمرشدين الأسريين وكل من يريد فهم نفسه",
+            "مادة تعليمية وتدريبية — ليست بديلًا عن العلاج الفردي"
+          ],
+          buy: "https://buy.stripe.com/7sY14n88G7fKdC5e3F0co0q",
+          buyLabel: "اشترِ الآن", note: COURSE_NOTE
+        },
+        {
+          id: "session-diagnosis", cat: "session",
+          title: "استشارة تشخيص لا تتضمن العلاج — نصف ساعة",
+          tagline: "استماع وتشخيص واقتراح لنوع الجلسات المناسبة",
+          cardTag: "هذه ليست جلسة علاج، هي فقط استماع لحالتك وتشخيص واقتراح لنوع الجلسات التي تساهم بالتعافي",
+          price: 55, sar: 206, aed: 202, qar: 200, kwd: 17, bhd: 21, omr: 21,
+          meta: ["نصف ساعة", "عبر زوم", "فردية وخاصة"],
+          desc: [
+            "هذه ليست جلسة علاج، هي فقط استماع لحالتك وتشخيص واقتراح لنوع الجلسات التي تساهم بالتعافي. في نصف ساعة عبر تطبيق زوم نستمع إليك كاملة، ونحدّد طبيعة ما تمرّ به، ونقترح عليك نوع الجلسات الأنسب لحالتك.",
+            "مناسبة كخطوة أولى إن كنت لا تعرف من أين تبدأ، أو تريد تشخيصًا واضحًا لحالتك قبل أن تقرر الجلسة العلاجية المناسبة لك."
+          ],
+          points: [
+            "استماع كامل لحالتك وتشخيصها",
+            "اقتراح نوع الجلسات التي تساهم في تعافيك",
+            "لا تتضمن العلاج — استشارة تشخيصية فقط",
+            "نصف ساعة فردية وخاصة عبر تطبيق زوم"
+          ],
+          buy: "https://buy.stripe.com/5kQaEX1KieIceG9bVx0co08",
+          buyLabel: "احجز استشارتك", note: SESSION_NOTE
+        },
+        {
+          id: "session-quick", cat: "session",
+          title: "جلسة اكتشاف الصوت الداخلي",
+          tagline: "الجلسة السريعة — ساعة واحدة",
+          cardTag: "ساعة مركّزة عبر زوم لاكتشاف الصوت الداخلي: من يتكلم في داخلك؟ خطوة أولى مثالية قبل الجلسات الأعمق.",
+          price: 120, sar: 450, aed: 441, qar: 437, kwd: 37, bhd: 45, omr: 46,
+          meta: ["ساعة واحدة", "عبر زوم", "فردية وخاصة"],
+          desc: [
+            "جلسة سريعة ومركّزة لمدة ساعة واحدة مع فرقد المعمار، هدفها واحد وواضح: أن تسمع صوتك الداخلي بوضوح، وتكتشف من يتكلم في داخلك فعلًا — أنت، أم جزء منك، أم قرينك.",
+            "مناسبة كبداية: إن كنت جديدًا على هذا المنهج، أو تريد تشخيصًا أوليًا لحالتك قبل أن تقرر الجلسة الأعمق المناسبة لك."
+          ],
+          points: [
+            "جلسة فردية خاصة عبر تطبيق زوم",
+            "اكتشاف الصوت الداخلي والتمييز بين مصادره",
+            "صورة واضحة عما تحتاجه بعد هذه الجلسة"
+          ],
+          buy: "https://buy.stripe.com/dRmbJ14Wu0Rm69D8Jl0co0r",
+          buyLabel: "احجز جلستك", note: SESSION_NOTE
+        },
+        {
+          id: "session-medium", cat: "session",
+          title: "الجلسة المتوسطة",
+          tagline: "ساعة ونصف — جانب واحد بعمق",
+          cardTag: "ساعة ونصف عبر زوم تركّز على جانب واحد تختاره أنت: علاج الجانب النفسي فقط، أو العلاج الروحي فقط.",
+          price: 185, sar: 694, aed: 679, qar: 673, kwd: 57, bhd: 70, omr: 71,
+          meta: ["ساعة ونصف", "عبر زوم", "فردية وخاصة"],
+          desc: [
+            "جلسة علاجية متوسطة لمدة ساعة ونصف عبر تطبيق زوم، مبنية على التركيز: بدل تشتيت الجهد على كل الجوانب، تختار أنت جانبًا واحدًا نعمل عليه بعمق — إما علاج الجانب النفسي فقط، أو العلاج الروحي فقط.",
+            "مناسبة إن كانت قضيتك محددة وواضحة الجانب: ملف نفسي تريد معالجته، أو ملف روحي تريد العمل عليه، دون الحاجة إلى الجلسة الشاملة."
+          ],
+          points: [
+            "تختار التركيز: الجانب النفسي فقط، أو الجانب الروحي فقط",
+            "ساعة ونصف كاملة عبر تطبيق زوم",
+            "عمل عميق ومركّز على ملف واحد محدد"
+          ],
+          buy: "https://buy.stripe.com/3cI3cvdt057C55zcZB0co12",
+          buyLabel: "احجز جلستك", note: SESSION_NOTE
+        },
+        {
+          id: "session-full", cat: "session", featured: true,
+          title: "الجلسة الشاملة",
+          tagline: "ثلاث ساعات — الجوانب الثلاثة، بثلاث تقنيات",
+          badge: "الأكثر شمولًا",
+          cardTag: "ثلاث ساعات عبر زوم (صوت فقط) تعالج الجوانب النفسية والروحية والإيمانية معًا بـ EMDR وIFS وإخراج الكيانات.",
+          price: 365, sar: 1369, aed: 1340, qar: 1329, kwd: 112, bhd: 137, omr: 141, img: "assets/session.webp",
+          imgAlt: "غرفة هادئة بإضاءة فجر دافئة — أجواء الجلسة العلاجية عن بُعد",
+          meta: ["3 ساعات", "زوم — صوت فقط", "EMDR + IFS + إخراج الكيانات"],
+          desc: [
+            "هذه هي الجلسة الكاملة التي يختارها أغلب المراجعين، والتي ننصح بها: ثلاث ساعات متواصلة عبر تطبيق زوم — بالصوت فقط، دون صورة — تعالج الجوانب الثلاثة معًا: النفسي، والروحي، والإيماني، بثلاث تقنيات طبية وعلمية في جلسة واحدة: EMDR، وIFS، وإخراج الكيانات مثل العارض والطائف والقرين.",
+            "لماذا ننصح بها؟ لأن الاضطراب نادرًا ما يسكن طبقة واحدة. هذه الجلسة تشمل علاج جميع الطبقات المضطربة: طبقة الكيانات، وطبقة الصدمات، وطبقة الإيمانيات — فلا يبقى باب مفتوحًا يعود منه الاضطراب."
+          ],
+          points: [
+            "ثلاث ساعات متواصلة عبر زوم — صوت فقط، دون صورة",
+            "الجوانب النفسية والروحية والإيمانية معًا في جلسة واحدة",
+            "EMDR لمعالجة الصدمات والذكريات العالقة",
+            "IFS لخريطة الأجزاء الداخلية وفكّ الاندماج",
+            "إخراج الكيانات: عارض، طائف، قرين",
+            "تغطية الطبقات الثلاث: الكيانات، الصدمات، الإيمانيات"
+          ],
+          buy: "https://buy.stripe.com/8x23cvfB82Zu41v1gT0co04",
+          buyLabel: "احجز جلستك", note: SESSION_NOTE
+        },
+        {
+          id: "book-laws", cat: "book",
+          title: "قوانين الروح",
+          tagline: "كتاب إلكتروني (PDF) — تأليف فرقد المعمار وفاتن البخاري",
+          cardTag: "كتاب إلكتروني من 1005 صفحات يجمع خلاصة رؤية المؤلفَين في علم النفس القرآني وقوانين حركة الروح في الإنسان — يُسلَّم لك بعد إتمام الدفع.",
+          price: 65, sar: 244, aed: 239, qar: 237, kwd: 20, bhd: 24, omr: 25, img: "assets/book-cover.webp", fullCover: true, coverDark: true,
+          imgAlt: "غلاف كتاب قوانين الروح — أجنحة ذهبية مهيبة متوهّجة وعنوان الكتاب بخط عربي ذهبي على خلفية داكنة",
+          meta: ["كتاب إلكتروني PDF", "1005 صفحات", "يُسلَّم بعد إتمام الدفع"],
+          desc: [
+            "«قوانين الروح» كتاب إلكتروني (PDF) من 1005 صفحات، من تأليف فرقد المعمار والأستاذة فاتن البخاري، يجمع خلاصة رؤيتهما في علم النفس القرآني: قوانين حركة الروح في الإنسان بين الصدمة والتشافي، وبين صوت القرين الذي يجرّ إلى الأسفل ونور الروح الذي يرفع إلى الأعلى.",
+            "كتابٌ يُقرأ ببطء ويُعاد إليه — لأنه لا يقدّم معلومات فحسب، بل خريطة لفهم ما يجري في داخلك ولماذا. بعد إتمام الدفع يُسلَّم الكتاب إليك بصيغة PDF تقرأه على هاتفك أو حاسوبك."
+          ],
+          points: [
+            "تأليف فرقد المعمار وفاتن البخاري",
+            "كتاب إلكتروني بصيغة PDF — 1005 صفحات",
+            "يُسلَّم للمشتري بعد إتمام الدفع",
+            "من الركائز المكتوبة لمنهج علم النفس القرآني"
+          ],
+          buy: "https://buy.stripe.com/14A3cv74CarW69DbVx0co0L",
+          buyLabel: "اشترِ الكتاب",
+          altBuy: "https://www.amazon.com/dp/B0HVD989YM",
+          altBuyLabel: "نسخة كيندل على أمازون — 12.99 دولار",
+          note: "بعد إتمام الشراء، إن لم تصلك نسختك راسلنا عبر <b>واتساب</b> وسنرسلها إليك فورًا."
+        },
+        {
+          id: "book-detox", cat: "book",
+          title: "برنامجك الشامل لتنقية الجسم بعد اللقاحات",
+          tagline: "كتاب إلكتروني (PDF) — تأليف فاتن البخاري وفرقد المعمار",
+          cardTag: "برنامج شامل متكامل لتنقية الجسم ودعمه بعد اللقاحات، خطوة بخطوة — يُسلَّم لك بعد إتمام الدفع.",
+          price: 45, sar: 169, aed: 165, qar: 164, kwd: 14, bhd: 17, omr: 17, img: "assets/detox.webp", fullCover: true,
+          imgAlt: "غلاف كتاب برنامجك الشامل لتنقية الجسم بعد اللقاحات — خلفية كريمية فاتحة، أوراق خضراء أنيقة في الأركان، موجات خضراء وذهبية في الأسفل، وعنوان الكتاب بخط عربي ذهبي بني في الوسط",
+          meta: ["كتاب إلكتروني PDF", "برنامج شامل خطوة بخطوة", "يُسلَّم بعد إتمام الدفع"],
+          desc: [
+            "«برنامجك الشامل لتنقية الجسم بعد اللقاحات» كتاب إلكتروني (PDF) من تأليف الأستاذة فاتن البخاري وفرقد المعمار: برنامج شامل متكامل لتنقية الجسم ودعمه بعد اللقاحات، مرتّبٌ خطوة بخطوة ليأخذ بيدك في رحلة واعية نحو استعادة صفاء جسدك وتوازنه.",
+            "صيغ البرنامج بلغة واضحة وتسلسل عملي متدرّج، بحيث تعرف في كل مرحلة ماذا تفعل ولماذا — من فهم ما يحتاجه الجسد بعد اللقاحات، إلى خطوات التنقية والدعم اليومية، وصولًا إلى تثبيت العادات التي تحفظ للجسم عافيته. بعد إتمام الدفع يُسلَّم الكتاب إليك بصيغة PDF تقرأه على هاتفك أو حاسوبك."
+          ],
+          points: [
+            "تأليف فاتن البخاري وفرقد المعمار",
+            "برنامج شامل متكامل لتنقية الجسم ودعمه بعد اللقاحات",
+            "خطوات عملية مرتبة ومتدرّجة — خطوة بخطوة",
+            "كتاب إلكتروني بصيغة PDF — يُسلَّم للمشتري بعد إتمام الدفع"
+          ],
+          buy: "https://buy.stripe.com/8x23cv74CfMg7dHcZB0co0X",
+          buyLabel: "اشترِ الكتاب",
+          note: "بعد إتمام الشراء، إن لم تصلك نسختك راسلنا عبر <b>واتساب</b> وسنرسلها إليك فورًا."
+        }
+      ];
+
+      function byId(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+      function chipsHTML(p){ return p.meta.map(function(m){ return '<span class="chip">'+m+'</span>'; }).join(""); }
+      function priceHTML(p){ var gulf = p.sar ? '<div class="gulf-prices">≈ '+p.sar+' ريال سعودي · '+p.aed+' درهم إماراتي · '+p.qar+' ريال قطري · '+p.kwd+' دينار كويتي · '+p.bhd+' دينار بحريني · '+p.omr+' ريال عُماني</div>' : ''; return '<div class="price-block"><div class="price"><span dir="ltr">$'+p.price+'</span> <small>دفعة واحدة</small></div>'+gulf+'</div>'; }
+
+      function cardHTML(p){
+        return '<article class="card clickable'+(p.featured?' featured':'')+'" data-open="'+p.id+'" tabindex="0" role="button" aria-label="تفاصيل: '+p.title+'">'
+          + (p.badge ? '<div class="badge">'+p.badge+'</div>' : '')
+          + '<h3>'+p.title+'</h3>'
+          + '<div class="chips">'+chipsHTML(p)+'</div>'
+          + '<p class="tag">'+p.cardTag+'</p>'
+          + '<div class="price-row">'+priceHTML(p)+'</div>'
+          + '<div class="card-actions">'
+          +   '<a class="btn btn-buy" href="'+p.buy+'" target="_blank" rel="noopener">'+p.buyLabel+'</a>'
+          +   '<button class="btn btn-details" type="button" data-open="'+p.id+'">التفاصيل</button>'
+          + '</div></article>';
+      }
+
+      function featureHTML(p){
+        return '<article class="feature">'
+          + '<div class="fig"><img src="'+p.img+'" alt="'+p.imgAlt+'" /></div>'
+          + '<div class="body">'
+          +   (p.badge ? '<div><span class="chip" style="background:var(--gold);color:var(--btn-ink);font-weight:800;border:none">'+p.badge+'</span></div>' : '')
+          +   '<h3>'+p.title+'</h3>'
+          +   '<div class="chips">'+chipsHTML(p)+'</div>'
+          +   '<p class="tag">'+p.cardTag+'</p>'
+          +   '<div class="price-row">'+priceHTML(p)+'</div>'
+          +   '<div class="card-actions">'
+          +     '<a class="btn btn-buy" href="'+p.buy+'" target="_blank" rel="noopener">'+p.buyLabel+'</a>'
+          +     '<button class="btn btn-details" type="button" data-open="'+p.id+'">التفاصيل</button>'
+          +   '</div>'
+          + '</div></article>';
+      }
+
+      function renderHome(){
+        var courses = PRODUCTS.filter(function(p){ return p.cat==="course"; });
+        var featured = courses.filter(function(p){ return p.featured; })[0];
+        document.getElementById("featuredCourse").innerHTML = featureHTML(featured);
+        document.getElementById("courseGrid").innerHTML =
+          courses.filter(function(p){ return !p.featured; }).map(cardHTML).join("");
+        document.getElementById("sessionGrid").innerHTML =
+          PRODUCTS.filter(function(p){ return p.cat==="session"; }).map(cardHTML).join("");
+        var books = PRODUCTS.filter(function(p){ return p.cat==="book"; });
+        document.getElementById("bookSlot").innerHTML =
+          '<div class="grid two books-grid">' + books.map(function(book){
+            return '<article class="book-card'+(book.fullCover?' cover-full':'')+(book.coverDark?' cover-dark':'')+'"><div class="fig"><img src="'+book.img+'" alt="'+book.imgAlt+'" /></div>'
+            + '<div class="body"><h3>كتاب «'+book.title+'»</h3>'
+            + '<div class="chips">'+chipsHTML(book)+'</div>'
+            + '<p class="tag">'+book.desc[0]+'</p>'
+            + '<div class="price-row">'+priceHTML(book)+'</div>'
+            + '<div class="card-actions"><a class="btn btn-buy" href="'+book.buy+'" target="_blank" rel="noopener">'+book.buyLabel+'</a>'
+            + '<button class="btn btn-details" type="button" data-open="'+book.id+'">تفاصيل الكتاب</button>'
+            + (book.altBuy ? '<a class="btn btn-details" href="'+book.altBuy+'" target="_blank" rel="noopener" style="flex:1 1 100%">'+book.altBuyLabel+'</a>' : '')
+            + '</div>'
+            + '</div></article>';
+          }).join("") + '</div>';
+      }
+
+      function productHTML(p){
+        var h = '<div class="p-hero"><div>'
+          + '<h1>'+p.title+'</h1>'
+          + '<div class="tagline">'+p.tagline+'</div>'
+          + '<div class="chips" style="margin-top:16px">'+chipsHTML(p)+'</div>'
+          + '<div class="p-buybox"><div class="prow">'+priceHTML(p)+'<span class="once">بالدولار الأمريكي — دفعة واحدة</span></div>'
+          + '<a class="btn btn-gold" href="'+p.buy+'" target="_blank" rel="noopener" style="width:100%">'+p.buyLabel+'</a>'
+          + '<div style="color:var(--faint);font-size:.92rem;text-align:center">دفع آمن ومشفّر عبر Stripe</div>'
+          + (p.altBuy ? '<a class="btn btn-details" href="'+p.altBuy+'" target="_blank" rel="noopener" style="width:100%">'+p.altBuyLabel+'</a>' : '')
+          + '</div>'
+          + '</div>';
+        if (p.img) h += '<div class="fig"><img src="'+p.img+'" alt="'+p.imgAlt+'" /></div>';
+        h += '</div>';
+        h += '<div class="p-desc"><h2>عن '+(p.cat==="session"?"هذه الجلسة":(p.cat==="book"?"هذا الكتاب":"هذا الكورس"))+'</h2>'
+          + p.desc.map(function(d){ return "<p>"+d+"</p>"; }).join("") + '</div>';
+        if (p.id === "session-full") {
+          h += '<div class="p-points"><h2>ما الذي نعمل في الجلسة؟</h2><p style="color:#ddd3ba;margin:0 0 14px">'+SESSION_WORK.lead+'</p><ul>'
+            + SESSION_WORK.steps.map(function(s){ return "<li>"+s+"</li>"; }).join("")
+            + '</ul><p style="color:#ddd3ba;margin:16px 0 0">'+SESSION_WORK.close+'</p></div>';
+        }
+        h += '<div class="p-points"><h2>'+(p.cat==="session"?"ماذا تشمل؟":"محاور ومحتوى")+'</h2><ul>'
+          + p.points.map(function(pt){ return "<li>"+pt+"</li>"; }).join("") + '</ul></div>';
+        h += '<div class="p-note">'+p.note+' <a href="'+WA+'" target="_blank" rel="noopener">راسلنا واتساب</a></div>';
+        return h;
+      }
+
+      function showHome(){
+        document.getElementById("productView").style.display = "none";
+        document.getElementById("homeView").style.display = "";
+      }
+      function showProduct(id){
+        var p = byId(id);
+        if (!p) { showHome(); return; }
+        document.getElementById("productBody").innerHTML = productHTML(p);
+        document.getElementById("homeView").style.display = "none";
+        document.getElementById("productView").style.display = "block";
+        window.scrollTo(0,0);
+      }
+      function route(){
+        var h = location.hash || "";
+        if (h.indexOf("#p/") === 0) showProduct(h.slice(3));
+        else showHome();
+      }
+
+      document.addEventListener("click", function(e){
+        var t = e.target.closest ? e.target.closest("[data-open]") : null;
+        if (t && !e.target.closest("a")) { location.hash = "#p/" + t.getAttribute("data-open"); }
+      });
+      document.addEventListener("keydown", function(e){
+        if ((e.key === "Enter" || e.key === " ") && e.target.hasAttribute && e.target.hasAttribute("data-open") && e.target.tagName === "ARTICLE") {
+          e.preventDefault(); location.hash = "#p/" + e.target.getAttribute("data-open");
+        }
+      });
+      document.getElementById("backBtn").addEventListener("click", function(){
+        if (history.length > 1) history.back();
+        else { location.hash = "#home"; showHome(); }
+      });
+      window.addEventListener("hashchange", route);
+
+      renderHome();
+      route();
+    </script>
+  </body>
+</html>
