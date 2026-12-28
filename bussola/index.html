@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>البوصلة الخفية — صفحة المشاهدة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0d0c0a;
+        --bg-deep: #080706;
+        --surface: #161410;
+        --surface-2: #1c1913;
+        --gold: #c9a24b;
+        --gold-bright: #e6c87a;
+        --gold-dim: #8a713a;
+        --ink: #f2ecdd;
+        --ink-soft: #cfc6ae;
+        --muted: #9a9078;
+        --line: rgba(201, 162, 75, 0.28);
+        --line-soft: rgba(201, 162, 75, 0.14);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 480px at 50% -120px, rgba(201, 162, 75, 0.10), transparent 65%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        background-color: var(--bg-deep);
+        color: var(--ink);
+        font-family: "Tajawal", "Noto Kufi Arabic", sans-serif;
+        line-height: 1.9;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        text-align: center;
+        padding: 64px 20px 8px;
+      }
+
+      h1.course-title {
+        font-family: "Amiri", "Noto Naskh Arabic", serif;
+        font-size: clamp(2.4rem, 9vw, 3.6rem);
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 0 0 14px;
+        color: var(--gold-bright);
+      }
+
+      .authors {
+        font-family: "Amiri", "Noto Naskh Arabic", serif;
+        font-size: clamp(1.25rem, 4.2vw, 1.6rem);
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      .rule {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: 420px;
+        margin: 30px auto;
+      }
+      .rule::before, .rule::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      }
+      .rule .diamond {
+        width: 8px; height: 8px;
+        background: var(--gold);
+        transform: rotate(45deg);
+        flex: none;
+      }
+
+      .meta {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 26px;
+        border: 1px solid var(--line-soft);
+        border-radius: 999px;
+        padding: 8px 26px;
+        background: rgba(201, 162, 75, 0.05);
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        margin: 0;
+      }
+      .meta b { color: var(--gold-bright); font-weight: 700; }
+
+      /* ---------- Lessons ---------- */
+      main { padding: 26px 0 10px; }
+
+      .lessons {
+        display: grid;
+        gap: 30px;
+        margin-top: 22px;
+      }
+
+      .lesson {
+        background: linear-gradient(180deg, var(--surface-2), var(--surface));
+        border: 1px solid var(--line-soft);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .lesson-head {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        padding: 22px 24px 16px;
+      }
+
+      .lesson-num {
+        font-family: "Amiri", serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--gold);
+        line-height: 1;
+        flex: none;
+        min-width: 44px;
+        text-align: center;
+        border-inline-end: 1px solid var(--line-soft);
+        padding-inline-end: 16px;
+      }
+
+      .lesson-title {
+        font-family: "Amiri", "Noto Naskh Arabic", serif;
+        font-size: clamp(1.2rem, 4.4vw, 1.5rem);
+        font-weight: 700;
+        line-height: 1.7;
+        margin: 0;
+        color: var(--gold-bright);
+        flex: 1;
+      }
+
+      .lesson-dur {
+        flex: none;
+        color: var(--gold-bright);
+        font-size: 0.9rem;
+        font-weight: 500;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 2px 14px;
+        background: rgba(201, 162, 75, 0.07);
+        white-space: nowrap;
+      }
+      .lesson-dur::before { content: "المدة "; color: var(--muted); font-size: 0.82rem; }
+
+      .player {
+        padding: 0 24px 24px;
+      }
+
+      .frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+
+      .poster {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 16px;
+        background:
+          radial-gradient(520px 240px at 50% 0%, rgba(201, 162, 75, 0.10), transparent 70%),
+          linear-gradient(180deg, #14120d, #0a0906);
+        border: 0;
+        cursor: pointer;
+        font-family: inherit;
+        color: var(--ink-soft);
+      }
+      .poster .play-ring {
+        width: 68px; height: 68px;
+        border-radius: 50%;
+        border: 1.5px solid var(--gold);
+        background: rgba(201, 162, 75, 0.10);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .poster .play-ring svg {
+        width: 26px; height: 26px;
+        fill: var(--gold-bright);
+        transform: scaleX(-1);
+      }
+      .poster .watch-label {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+      }
+      .poster:hover .play-ring, .poster:focus-visible .play-ring {
+        background: rgba(201, 162, 75, 0.22);
+        transform: scale(1.05);
+      }
+      .poster:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+      /* ---------- Purchase ---------- */
+      .buy {
+        margin: 56px 0 8px;
+        text-align: center;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 44px 24px 40px;
+        background:
+          radial-gradient(600px 220px at 50% 0%, rgba(201, 162, 75, 0.12), transparent 70%),
+          var(--surface);
+      }
+      .buy h2 {
+        font-family: "Amiri", serif;
+        font-size: clamp(1.5rem, 5.5vw, 2rem);
+        font-weight: 700;
+        margin: 0 0 10px;
+        color: var(--ink);
+      }
+      .buy p {
+        color: var(--ink-soft);
+        max-width: 520px;
+        margin: 0 auto 28px;
+        font-size: 1.02rem;
+      }
+      .buy-btn {
+        display: inline-block;
+        min-height: 52px;
+        padding: 12px 44px;
+        font-family: "Tajawal", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #1a1508;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border: 1px solid #a8842f;
+        border-radius: 999px;
+        text-decoration: none;
+        box-shadow: 0 6px 22px rgba(201, 162, 75, 0.25);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .buy-btn:hover, .buy-btn:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(201, 162, 75, 0.35);
+        outline: none;
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        text-align: center;
+        padding: 52px 20px 60px;
+      }
+      footer .rule { margin: 0 auto 28px; }
+      .booking-label {
+        color: var(--muted);
+        font-size: 0.98rem;
+        margin: 0 0 6px;
+      }
+      .whatsapp {
+        display: inline-block;
+        min-height: 44px;
+        padding: 6px 12px;
+        font-family: "Amiri", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        text-decoration: none;
+        direction: ltr;
+        unicode-bidi: embed;
+      }
+      .whatsapp:hover, .whatsapp:focus-visible { text-decoration: underline; outline: none; }
+
+      @media (max-width: 560px) {
+        header { padding-top: 44px; }
+        .lesson-head { flex-wrap: wrap; gap: 10px 14px; padding: 18px 18px 12px; }
+        .lesson-num { min-width: 34px; font-size: 1.6rem; padding-inline-end: 12px; }
+        .lesson-title { flex-basis: calc(100% - 60px); }
+        .lesson-dur { margin-inline-start: 48px; }
+        .player { padding: 0 14px 18px; }
+        .buy { padding: 36px 18px 32px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .buy-btn, .poster .play-ring { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <h1 class="course-title">البوصلة الخفية</h1>
+      <p class="authors">د. فرقد المعمار — أ. فاتن البخاري</p>
+
+      <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
+
+      <p class="meta">
+        <span><b>٧ دروس</b> مرتّبة بالتدرّج</span>
+        <span>المدة الإجمالية: <b>نحو ساعة و٧ دقائق</b></span>
+      </p>
+    </header>
+
+    <main class="wrap">
+      <section class="lessons" aria-label="دروس الكورس">
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="lesson-num">١</span>
+            <h2 class="lesson-title">التفكيك الهاديء</h2>
+            <span class="lesson-dur">٩:٢٤</span>
+          </div>
+          <div class="player">
+            <div class="frame">
+              <button class="poster" type="button" data-src="https://drive.google.com/file/d/14TE2wXNwloJ4WeXVBSn6Qqmk4rjppxF3/preview" aria-label="تشغيل الدرس الأول: التفكيك الهاديء">
+                <span class="play-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="watch-label">مشاهدة الدرس</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="lesson-num">٢</span>
+            <h2 class="lesson-title">التواصل عبر الرموز</h2>
+            <span class="lesson-dur">٩:٢٤</span>
+          </div>
+          <div class="player">
+            <div class="frame">
+              <button class="poster" type="button" data-src="https://drive.google.com/file/d/15Uyi9y6uSiTAZWmxK2zchpyB84lQGYru/preview" aria-label="تشغيل الدرس الثاني: التواصل عبر الرموز">
+                <span class="play-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="watch-label">مشاهدة الدرس</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="lesson-num">٣</span>
+            <h2 class="lesson-title">دائرة الاجزاء</h2>
+            <span class="lesson-dur">٩:١٨</span>
+          </div>
+          <div class="player">
+            <div class="frame">
+              <button class="poster" type="button" data-src="https://drive.google.com/file/d/1Qswy61JUQlPt1zFj_o6cNLOgj25pyZxG/preview" aria-label="تشغيل الدرس الثالث: دائرة الاجزاء">
+                <span class="play-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="watch-label">مشاهدة الدرس</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="lesson-num">٤</span>
+            <h2 class="lesson-title">التمييز عبر طاقة المشاعر</h2>
+            <span class="lesson-dur">٩:٤٣</span>
+          </div>
+          <div class="player">
+            <div class="frame">
+              <button class="poster" type="button" data-src="https://drive.google.com/file/d/1YKIlt-FKD0zJJueOBDTZGeGNv82cUvdC/preview" aria-label="تشغيل الدرس الرابع: التمييز عبر طاقة المشاعر">
+                <span class="play-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="watch-label">مشاهدة الدرس</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="lesson-num">٥</span>
+            <h2 class="lesson-title">الانعكاس على الجسد</h2>
+            <span class="lesson-dur">٩:٢٦</span>
+          </div>
+          <div class="player">
+            <div class="frame">
+              <button class="poster" type="button" data-src="https://drive.google.com/file/d/1XZGD6q0lMtUXew1u82FP7_irZJLRMszJ/preview" aria-label="تشغيل الدرس الخامس: الانعكاس على الجسد">
+                <span class="play-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="watch-label">مشاهدة الدرس</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="lesson-num">٦</span>
+            <h2 class="lesson-title">الإكتشاف وإعادة الصياغة وخط الزمن</h2>
+            <span class="lesson-dur">٩:٥٢</span>
+          </div>
+          <div class="player">
+            <div class="frame">
+              <button class="poster" type="button" data-src="https://drive.google.com/file/d/1uZpDvWqmT72Fh-1nsq4Vm2sn08-fmBl1/preview" aria-label="تشغيل الدرس السادس: الإكتشاف وإعادة الصياغة وخط الزمن">
+                <span class="play-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="watch-label">مشاهدة الدرس</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head">
+            <span class="lesson-num">٧</span>
+            <h2 class="lesson-title">التعاطف والمواجهه ودمج الأجزاء</h2>
+            <span class="lesson-dur">٩:٤٥</span>
+          </div>
+          <div class="player">
+            <div class="frame">
+              <button class="poster" type="button" data-src="https://drive.google.com/file/d/1s1jRMHtZLh_zpsm3bWbXutgKl1jaIctj/preview" aria-label="تشغيل الدرس السابع: التعاطف والمواجهه ودمج الأجزاء">
+                <span class="play-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="watch-label">مشاهدة الدرس</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="buy">
+        <h2>لم يصلك الكورس بعد؟</h2>
+        <p>احصل على كورس «البوصلة الخفية» كاملًا بدروسه السبعة، وشاهده بترتيبه المتدرّج في أي وقت يناسبك.</p>
+        <a class="buy-btn" href="https://buy.stripe.com/00w3cvcoWgQk69DgbN0co0I">اشترِ الكورس — 44$</a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
+      <p class="booking-label">لحجز جلسة علاجية خاصة عن بُعد (عبر زوم) — واتساب:</p>
+      <a class="whatsapp" href="https://wa.me/17209494115">+1 720-949-4115</a>
+    </footer>
+
+    <script>
+      document.querySelectorAll(".poster").forEach(function (poster) {
+        poster.addEventListener("click", function () {
+          var frame = poster.closest(".frame");
+          if (!frame) return;
+          var iframe = document.createElement("iframe");
+          iframe.src = poster.getAttribute("data-src");
+          iframe.setAttribute("allow", "autoplay; encrypted-media; fullscreen");
+          iframe.setAttribute("allowfullscreen", "");
+          iframe.setAttribute("title", poster.getAttribute("aria-label") || "مشاهدة الدرس");
+          frame.replaceChild(iframe, poster);
+          iframe.focus();
+        });
+      });
+    </script>
+  </body>
+</html>
