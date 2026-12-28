@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>سيد أفكارك — صفحة المشاهدة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0d0c0a;
+        --bg-deep: #080706;
+        --surface: #161410;
+        --surface-2: #1c1913;
+        --gold: #c9a24b;
+        --gold-bright: #e6c87a;
+        --gold-dim: #8a713a;
+        --ink: #f2ecdd;
+        --ink-soft: #cfc6ae;
+        --muted: #9a9078;
+        --line: rgba(201, 162, 75, 0.28);
+        --line-soft: rgba(201, 162, 75, 0.14);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 480px at 50% -120px, rgba(201, 162, 75, 0.10), transparent 65%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        background-color: var(--bg-deep);
+        color: var(--ink);
+        font-family: "Tajawal", "Noto Kufi Arabic", sans-serif;
+        line-height: 1.9;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        text-align: center;
+        padding: 64px 20px 8px;
+      }
+
+      h1.course-title {
+        font-family: "Amiri", "Noto Naskh Arabic", serif;
+        font-size: clamp(2rem, 7vw, 3.1rem);
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 0 0 14px;
+        color: var(--gold-bright);
+      }
+
+      .authors {
+        font-family: "Amiri", "Noto Naskh Arabic", serif;
+        font-size: clamp(1.3rem, 4.5vw, 1.7rem);
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      .rule {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: 420px;
+        margin: 30px auto;
+      }
+      .rule::before, .rule::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      }
+      .rule .diamond {
+        width: 8px; height: 8px;
+        background: var(--gold);
+        transform: rotate(45deg);
+        flex: none;
+      }
+
+      .meta {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 26px;
+        border: 1px solid var(--line-soft);
+        border-radius: 999px;
+        padding: 8px 26px;
+        background: rgba(201, 162, 75, 0.05);
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        margin: 0;
+      }
+      .meta b { color: var(--gold-bright); font-weight: 700; }
+
+      .open-hint {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin: 22px 0 0;
+      }
+
+      /* ---------- Lessons ---------- */
+      main { padding: 26px 0 10px; }
+
+      .lessons {
+        display: grid;
+        gap: 18px;
+        margin-top: 22px;
+      }
+
+      .lesson {
+        background: linear-gradient(180deg, var(--surface-2), var(--surface));
+        border: 1px solid var(--line-soft);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .lesson.open { border-color: var(--line); }
+
+      .lesson-toggle {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        min-height: 64px;
+        padding: 16px 24px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        text-align: start;
+        font-family: inherit;
+        color: inherit;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lesson-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+      .lesson-num {
+        font-family: "Amiri", serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--gold);
+        line-height: 1;
+        flex: none;
+        min-width: 44px;
+        text-align: center;
+        border-inline-end: 1px solid var(--line-soft);
+        padding-inline-end: 16px;
+      }
+
+      .lesson-title {
+        font-family: "Amiri", "Noto Naskh Arabic", serif;
+        font-size: clamp(1.15rem, 4.4vw, 1.45rem);
+        font-weight: 700;
+        line-height: 1.7;
+        color: var(--gold-bright);
+        flex: 1;
+      }
+
+      .lesson-dur {
+        flex: none;
+        color: var(--gold-bright);
+        font-size: 0.9rem;
+        font-weight: 500;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 2px 14px;
+        background: rgba(201, 162, 75, 0.07);
+        white-space: nowrap;
+        line-height: 1.7;
+      }
+      .lesson-dur::before { content: "المدة "; color: var(--muted); font-size: 0.82rem; }
+
+      .lesson-arrow {
+        flex: none;
+        width: 34px; height: 34px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--gold-bright);
+        transition: transform 0.25s ease;
+      }
+      .lesson-arrow svg { display: block; }
+      .lesson.open .lesson-arrow { transform: rotate(180deg); }
+
+      .lesson-panel { display: none; }
+      .lesson.open .lesson-panel { display: block; }
+
+      .player { padding: 2px 24px 24px; }
+      .player-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .player-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+      .player-loading {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* ---------- Purchase ---------- */
+      .buy {
+        margin: 56px 0 8px;
+        text-align: center;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 44px 24px 40px;
+        background:
+          radial-gradient(600px 220px at 50% 0%, rgba(201, 162, 75, 0.12), transparent 70%),
+          var(--surface);
+      }
+      .buy h2 {
+        font-family: "Amiri", serif;
+        font-size: clamp(1.5rem, 5.5vw, 2rem);
+        font-weight: 700;
+        margin: 0 0 10px;
+        color: var(--ink);
+      }
+      .buy p {
+        color: var(--ink-soft);
+        max-width: 520px;
+        margin: 0 auto 28px;
+        font-size: 1.02rem;
+      }
+      .buy-btn {
+        display: inline-block;
+        min-height: 52px;
+        padding: 12px 44px;
+        font-family: "Tajawal", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #1a1508;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border: 1px solid #a8842f;
+        border-radius: 999px;
+        text-decoration: none;
+        box-shadow: 0 6px 22px rgba(201, 162, 75, 0.25);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .buy-btn:hover, .buy-btn:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(201, 162, 75, 0.35);
+        outline: none;
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        text-align: center;
+        padding: 52px 20px 60px;
+      }
+      footer .rule { margin: 0 auto 28px; }
+      .booking-label {
+        color: var(--muted);
+        font-size: 0.98rem;
+        margin: 0 0 6px;
+      }
+      .whatsapp {
+        display: inline-block;
+        min-height: 44px;
+        padding: 6px 12px;
+        font-family: "Amiri", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--gold-bright);
+        text-decoration: none;
+        direction: ltr;
+        unicode-bidi: embed;
+      }
+      .whatsapp:hover, .whatsapp:focus-visible { text-decoration: underline; outline: none; }
+
+      @media (max-width: 560px) {
+        header { padding-top: 44px; }
+        .lesson-toggle { flex-wrap: wrap; gap: 10px 14px; padding: 16px 18px; }
+        .lesson-num { min-width: 34px; font-size: 1.6rem; padding-inline-end: 12px; }
+        .lesson-title { flex-basis: calc(100% - 110px); }
+        .lesson-dur { margin-inline-start: 48px; }
+        .player { padding: 2px 14px 18px; }
+        .buy { padding: 36px 18px 32px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .buy-btn, .lesson-arrow { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <h1 class="course-title">هل أنت سيد أفكارك<br />أم ضحية القرين؟</h1>
+      <p class="authors">د. فرقد المعمار — أ. فاتن البخاري</p>
+
+      <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
+
+      <p class="meta">
+        <span><b>٣١ درسًا</b> مرتّبة بالتدرّج</span>
+        <span>المدة الإجمالية: <b>نحو ٤ ساعات و١٦ دقيقة</b></span>
+      </p>
+
+      <p class="open-hint">اضغط على عنوان أي درس لفتح مشغّل المشاهدة.</p>
+    </header>
+
+    <main class="wrap">
+      <section class="lessons" aria-label="دروس الكورس">
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١</span>
+            <span class="lesson-title">المقدمة</span>
+            <span class="lesson-dur">٨:٤٩</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1FzszkM74Aslr5-JUTXd1SrnK9NMKnBJG"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢</span>
+            <span class="lesson-title">القرين يعكس الالم لكن لا يخلقه من العدم</span>
+            <span class="lesson-dur">٨:١٦</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1txxubMPScXiI6hAL4Sbq96VqBEv7MPjG"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٣</span>
+            <span class="lesson-title">نرجسية القرين على الروح</span>
+            <span class="lesson-dur">٨:٢١</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1bkwzsLcmwf747Jc-rMsJ0AS_Jn2zEN1x"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٤</span>
+            <span class="lesson-title">مدخل العواطف</span>
+            <span class="lesson-dur">٨:٥٣</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1v38zERVZqqUzfRFr8ZxP3iYoo5m_lpSf"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٥</span>
+            <span class="lesson-title">التهيئه النفسية</span>
+            <span class="lesson-dur">٨:٣٣</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="125yGC6bmFvzzKfE6bu1h3f5KfE7RI8tJ"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٦</span>
+            <span class="lesson-title">التلاعب بالأفكار الايجابية</span>
+            <span class="lesson-dur">٩:٠٥</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1Cw7Fj283E9hx-FpfrZaIyzw3lYgVdXVz"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٧</span>
+            <span class="lesson-title">التلاعب من خلال التشكيك</span>
+            <span class="lesson-dur">٩:١٦</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1yGRTMcSE9cZbP6UzIZBcPzjjutn1MKZW"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٨</span>
+            <span class="lesson-title">توظيف الاحلام والكوابيس</span>
+            <span class="lesson-dur">٩:٠٦</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1XVprceSjtWAQopH1CVrKHMEE3FLwkV6D"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٩</span>
+            <span class="lesson-title">الضعف الروحي</span>
+            <span class="lesson-dur">٨:٥٥</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1Rh_BqbhxxvDWLpwAgCi4UiGAz_3KG5AQ"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١٠</span>
+            <span class="lesson-title">التلاعب بالزمن</span>
+            <span class="lesson-dur">٨:١٢</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="10kIvv2MJ2tLM-aMNR3gmo-_WQS5pW3mE"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١١</span>
+            <span class="lesson-title">خلق شعور بالادمان</span>
+            <span class="lesson-dur">٨:٤٤</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1TOU5HekUcUaFT3TdM0d9XiUvEpqiEEnp"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١٢</span>
+            <span class="lesson-title">الغواية بالعاطفه</span>
+            <span class="lesson-dur">٧:٥٣</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1saESwqCFyhgh_JORfTgu3lZHTD1zXFvx"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١٣</span>
+            <span class="lesson-title">الإقناع بالأفكار والعقل والمنطق</span>
+            <span class="lesson-dur">٨:٠٥</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1miWXm1zxohv6-c3ubKc7fLKukHiCM2gV"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١٤</span>
+            <span class="lesson-title">الإقناع بالتكرار</span>
+            <span class="lesson-dur">٧:٤٣</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1KO1qjbTFteo_J7oiNVJ-OpBtHf6WWbmI"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١٥</span>
+            <span class="lesson-title">الإقناع بالسلطة</span>
+            <span class="lesson-dur">٧:٤٣</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="11BWkr-W2LN_N5XgchqkT9Qdx4yx-G6ai"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١٦</span>
+            <span class="lesson-title">الإقناع بالمقارنه</span>
+            <span class="lesson-dur">٧:٥٤</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1AE0JopEj_7auvhmBHzfa-7eUt2W_PVD5"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١٧</span>
+            <span class="lesson-title">الإقناع بالإلحاح والزمن</span>
+            <span class="lesson-dur">٦:٣٠</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1mKMBZML7SySIZByIobSA_MQt8o3zd1xD"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١٨</span>
+            <span class="lesson-title">الإقناع بالتجربة</span>
+            <span class="lesson-dur">٨:٠٣</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1pbBjT0BINRgsSenpe1hR3PL7pgqH8lUA"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">١٩</span>
+            <span class="lesson-title">الإقناع بالمصداقية والثقة</span>
+            <span class="lesson-dur">٨:١٥</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1n9IW3qe1_O-4RpcHJoBnveNcgBQPMR-X"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢٠</span>
+            <span class="lesson-title">الإقناع بالإيحاء</span>
+            <span class="lesson-dur">٧:٤٤</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1ciHagROrBh3HfBnf2ypfYIKgK9Qcp3Ev"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢١</span>
+            <span class="lesson-title">الإقناع بالتوافق الاجتماعي الكمي</span>
+            <span class="lesson-dur">٨:٠٤</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="155Lizbvr0TVhE2IZ649jv5KSSGvcHxID"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢٢</span>
+            <span class="lesson-title">الإقناع بالإغراء</span>
+            <span class="lesson-dur">٧:١٤</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1gwOy2KoefSTohxjMFHnZmy5rCNB4hFFz"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢٣</span>
+            <span class="lesson-title">اضعاف الارادة والقوة النفسية</span>
+            <span class="lesson-dur">٨:٢٤</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1Q2QqtGOeoRx2Y21NCgejNWgEm-yHDT51"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢٤</span>
+            <span class="lesson-title">الإقناع بالابتسامة ولغة الجسد</span>
+            <span class="lesson-dur">٨:٣٣</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1m6ec3AtfjMc0jD_cDwjf8MXCSGl7BmRC"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢٥</span>
+            <span class="lesson-title">الشك والريبة في العلاقات العاطفية والزوجية</span>
+            <span class="lesson-dur">٨:١٩</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="112WR3qJS0po4CHLJ7Us41qn7BeAYcytI"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢٦</span>
+            <span class="lesson-title">القرين محرض لكن انت الفاعل</span>
+            <span class="lesson-dur">٨:٠٦</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1xtcaGsNObnJLmF1Euu34jpG8-zJ1hJ5n"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢٧</span>
+            <span class="lesson-title">التقليل من قيمة الضحية</span>
+            <span class="lesson-dur">٨:٠٧</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1i_40v-uW3X1anV-57aNvU_qiX2UJVhPY"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢٨</span>
+            <span class="lesson-title">الغيرة الشديدة والكراهية العميقة</span>
+            <span class="lesson-dur">٨:٢٩</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1IMATQFMZ3R7KCWWz44xM980biTUugOAP"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٢٩</span>
+            <span class="lesson-title">التشجيع على الانتحار</span>
+            <span class="lesson-dur">٨:١٨</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1_ymDVZd8V769cuVQedratqFajKzpWUGw"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٣٠</span>
+            <span class="lesson-title">الخلاصة 1</span>
+            <span class="lesson-dur">٩:٠٠</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1lG_J7OGHcxW8eGoCnnCMKzaWLBPEJdR9"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <button class="lesson-toggle" type="button" aria-expanded="false">
+            <span class="lesson-num">٣١</span>
+            <span class="lesson-title">الخلاصة 2</span>
+            <span class="lesson-dur">٧:٤٥</span>
+            <span class="lesson-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="lesson-panel">
+            <div class="player"><div class="player-frame" data-drive-id="1_3XD2xlj-rBnOxRP9UZhDpoXA9HWo1h9"><div class="player-loading">جارٍ تجهيز المشغّل…</div></div></div>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="buy">
+        <h2>لم يصلك الكورس بعد؟</h2>
+        <p>احصل على الكورس كاملًا بدروسه الواحد والثلاثين، وشاهده بترتيبه المتدرّج في أي وقت يناسبك.</p>
+        <a class="buy-btn" href="https://buy.stripe.com/dRmdR99cK1VqfKde3F0co0J">اشترِ الكورس — 49$</a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
+      <p class="booking-label">لحجز جلسة علاجية خاصة عن بُعد (عبر زوم) — واتساب:</p>
+      <a class="whatsapp" href="https://wa.me/17209494115">+1 720-949-4115</a>
+    </footer>
+
+    <script>
+      (function () {
+        var lessons = document.querySelectorAll(".lesson");
+
+        function closeLesson(lesson) {
+          lesson.classList.remove("open");
+          lesson.querySelector(".lesson-toggle").setAttribute("aria-expanded", "false");
+          var frame = lesson.querySelector(".player-frame");
+          var iframe = frame.querySelector("iframe");
+          if (iframe) { iframe.remove(); }
+        }
+
+        function openLesson(lesson) {
+          lesson.classList.add("open");
+          lesson.querySelector(".lesson-toggle").setAttribute("aria-expanded", "true");
+          var frame = lesson.querySelector(".player-frame");
+          if (!frame.querySelector("iframe")) {
+            var id = frame.getAttribute("data-drive-id");
+            var iframe = document.createElement("iframe");
+            iframe.src = "https://drive.google.com/file/d/" + id + "/preview";
+            iframe.setAttribute("allow", "autoplay; encrypted-media; fullscreen");
+            iframe.setAttribute("allowfullscreen", "");
+            iframe.setAttribute("title", "مشاهدة الدرس");
+            frame.appendChild(iframe);
+          }
+        }
+
+        lessons.forEach(function (lesson) {
+          var toggle = lesson.querySelector(".lesson-toggle");
+          toggle.addEventListener("click", function () {
+            var isOpen = lesson.classList.contains("open");
+            lessons.forEach(function (other) {
+              if (other !== lesson && other.classList.contains("open")) { closeLesson(other); }
+            });
+            if (isOpen) { closeLesson(lesson); } else { openLesson(lesson); }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
